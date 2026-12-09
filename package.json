@@ -1,10 +1,15 @@
 {
     "name": "@ui5/manifest",
-    "version": "1.92.0",
+    "version": "1.50.0",
     "description": "This project contains a JSON schema for the UI5 manifest",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/UI5/manifest.git"
+    },
+    "scripts": {
+        "prepublishOnly": "git push --follow-tags",
+        "release-note": "",
+        "version": ""
     },
     "keywords": [
         "ui5",
@@ -12,6 +17,24 @@
     ],
     "author": "SAP SE",
     "license": "Apache-2.0",
+    "type": "module",
+    "main": "./index.js",
+    "types": "./index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./index.js",
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        },
+        "./schema.json": "./schema.json",
+        "./schema_cil.json": "./schema_cil.json",
+        "./mapping.json": "./mapping.json"
+    },
+    "dependencies": {
+        "ajv": "^8.17.1",
+        "ajv-draft-04": "^1.0.0",
+        "ajv-formats": "^3.0.1"
+    },
     "bugs": {
         "url": "https://github.com/UI5/manifest/issues"
     },
