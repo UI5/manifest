@@ -68,6 +68,7 @@
                 "1.48.0",
                 "1.49.0",
                 "1.50.0",
+                "1.50.1",
                 "1.51.0",
                 "1.52.0",
                 "1.53.0",
@@ -76,45 +77,39 @@
                 "1.56.0",
                 "1.57.0",
                 "1.58.0",
+                "1.58.1",
                 "1.59.0",
                 "1.60.0",
                 "1.61.0",
+                "1.61.1",
                 "1.62.0",
                 "1.63.0",
                 "1.64.0",
                 "1.65.0",
                 "1.66.0",
+                "1.67.0",
                 "1.67.2",
                 "1.68.0",
+                "1.68.1",
+                "1.68.2",
                 "1.69.0",
+                "1.70.0",
                 "1.70.1",
                 "1.71.0",
                 "1.72.0",
+                "1.72.2",
+                "1.72.3",
+                "1.73.0",
                 "1.73.1",
+                "1.74.0",
+                "1.75.0",
                 "1.75.1",
                 "1.76.0",
                 "1.77.0",
                 "1.78.0",
                 "1.79.0",
                 "1.80.0",
-                "1.80.1",
-                "1.81.0",
-                "1.81.1",
-                "1.82.0",
-                "1.83.0",
-                "1.83.1",
-                "1.84.0",
-                "1.85.0",
-                "1.86.0",
-                "1.87.0",
-                "1.88.0",
-                "1.89.0",
-                "1.90.0",
-                "1.91.0",
-                "1.91.1",
-                "1.91.2",
-                "1.91.4",
-                "1.92.0"
+                "1.80.1"
             ]
         },
         "start_url": {
@@ -157,8 +152,7 @@
                         "1.18.0",
                         "1.19.0",
                         "1.20.0",
-                        "1.21.0",
-                        "1.21.1"
+                        "1.21.0"
                     ]
                 },
                 "sourceTemplate": {
@@ -1066,10 +1060,6 @@
                         "1.2.0"
                     ]
                 },
-                "ui5VersionNumber": {
-                    "description": "Specifies the SAPUI5 version used to load and run the application in SAP Build Work Zone. The UI5 version consists of [major, minor, patch]. You can replace the patch numeric value with an X, x, or *. For example, use 'ui5VersionNumber': '1.136.x' to get automatic updates of all patches of version 1.136.",
-                    "type": "string"
-                },
                 "oAuthScopes": {
                     "description": "Represents the authorization scope of the application",
                     "type": "array",
@@ -1339,8 +1329,7 @@
                         "1.10.0",
                         "1.11.0",
                         "1.12.0",
-                        "1.13.0",
-                        "1.14.0"
+                        "1.13.0"
                     ]
                 },
                 "globalFilterModel": {
@@ -1480,75 +1469,6 @@
                                     "patternProperties": {
                                         "^[a-zA-Z0-9_\\.\\-]*$": {
                                             "$ref": "#/$defs/filterFieldName"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "controlConfiguration": {
-                    "description": "Specifies the configuration of filter fields, mapped by annotation path. Supported in OData V4 only.",
-                    "type": "object",
-                    "patternProperties": {
-                        "^@[a-zA-Z0-9_\\.\\-\\/]*$": {
-                            "description": "Defines the configuration for a specific annotation path",
-                            "type": "object",
-                            "properties": {
-                                "filterFields": {
-                                    "description": "Defines the configuration for filter fields",
-                                    "type": "object",
-                                    "patternProperties": {
-                                        "^[a-zA-Z0-9_\\.\\-]*$": {
-                                            "description": "Defines the configuration for a specific filter field",
-                                            "type": "object",
-                                            "properties": {
-                                                "settings": {
-                                                    "description": "Defines the settings for a specific filter field",
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "defaultValues": {
-                                                            "description": "Defines the default values for the filter field",
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "operator": {
-                                                                        "description": "Specifies the default semantic date operator",
-                                                                        "type": "string"
-                                                                    },
-                                                                    "values": {
-                                                                        "description": "Specifies additional values for the operator",
-                                                                        "type": "array"
-                                                                    }
-                                                                }
-                                                            }
-                                                        },
-                                                        "operatorConfiguration": {
-                                                            "description": "Defines how operators are configured for the filter field",
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "path": {
-                                                                        "description": "Specifies the key information",
-                                                                        "type": "string"
-                                                                    },
-                                                                    "equals": {
-                                                                        "description": "Specifies one or more operator values, separated by commas",
-                                                                        "type": "string"
-                                                                    },
-                                                                    "exclude": {
-                                                                        "description": "Flag to exclude or include matched operators",
-                                                                        "type": "boolean",
-                                                                        "default": true
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
                                         }
                                     }
                                 }
@@ -2081,10 +2001,6 @@
                     "description": "Specify if the UI can be accessed from a different space than origin development space",
                     "type": "boolean",
                     "default": false
-                },
-                "backgroundImageRelativeToComponent": {
-                    "description": "Provides the background image for the custom visualization. The URL of the image must be relative to the location of the component.js file",
-                    "type": "string"
                 }
             }
         },
@@ -2158,15 +2074,7 @@
                         "1.55.0",
                         "1.56.0",
                         "1.57.0",
-                        "1.58.0",
-                        "1.59.0",
-                        "1.60.0",
-                        "1.61.0",
-                        "1.62.0",
-                        "1.63.0",
-                        "1.64.0",
-                        "1.65.0",
-                        "1.66.0"
+                        "1.58.0"
                     ]
                 },
                 "designtime": {
@@ -2188,11 +2096,11 @@
                             "type": "boolean"
                         },
                         "helpId": {
-                            "description": "The help-id which will be rendered as data-help-id on the base element of the card",
+                            "description": "[Experimental] The help-id which will be rendered as data-help-id on the base element of the card",
                             "type": "string"
                         },
                         "modelSizeLimit": {
-                            "description": "Represents the maximum number of entries that are used for list bindings",
+                            "description": "[Experimental] Represents the maximum number of entries that are used for list bindings",
                             "oneOf": [
                                 {
                                     "type": "number"
@@ -2212,7 +2120,6 @@
                         },
                         "filters": {
                             "description": "Map of filters",
-                            "type": "object",
                             "additionalProperties": {
                                 "oneOf": [
                                     {
@@ -2290,10 +2197,6 @@
                         }
                     }
                 },
-                "customSettings": {
-                    "description": "[RESTRICTED] Defines custom settings passed from the Mobile SDK or a hosting application. These are global defaults that can be overridden by individual cards via their manifest. The value is an object containing custom settings as key-value pairs. This property is restricted to Mobile SDK usage",
-                    "type": "object"
-                },
                 "type": {
                     "description": "Represents the type of the card's content",
                     "type": "string",
@@ -2332,13 +2235,6 @@
                 "header": {
                     "description": "Represents card header attributes",
                     "$ref": "#/$defs/HeaderType"
-                },
-                "badges": {
-                    "description": "Defines one or more badges to be displayed on the card. Badges can show important information that attracts user attention, such as 'New' or 'Updated' indicators. Must be specified as an array of badge objects. Available since version 1.151",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/$defs/badgeDefinition"
-                    }
                 },
                 "content": {
                     "description": "Represents card content attributes. Content type should be the same as card type e.g. if card type List is used the content type should also be List"
@@ -2396,20 +2292,8 @@
                             }
                         },
                         "visible": {
-                            "description": "Visibility of the footer",
+                            "description": "[Experimental] Visibility of the footer",
                             "$ref": "#/$defs/visibility"
-                        },
-                        "showSeparator": {
-                            "description": "Determines whether to display a separator line at the top of the footer to visually separate the footer from the card content area.",
-                            "oneOf": [
-                                {
-                                    "type": "boolean",
-                                    "default": false
-                                },
-                                {
-                                    "$ref": "#/$defs/simpleBinding"
-                                }
-                            ]
                         },
                         "closeButton": {
                             "description": "[Experimental] Defines the Close button when the card is opened by the ShowCard action",
@@ -3013,25 +2897,6 @@
                     }
                 }
             }
-        },
-        "sap.fe.mobile": {
-            "title": "JSON schema for SAP.FE.MOBILE Namespace",
-            "description": "Represents specific attributes for Fiori Elements Mobile",
-            "type": "object",
-            "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0"
-                    ]
-                },
-                "enableMobileExperience": {
-                    "description": "Enables Fiori Elements mobile phone optimizations for the application.",
-                    "type": "boolean",
-                    "default": true
-                }
-            }
         }
     },
     "$defs": {
@@ -3094,12 +2959,12 @@
         "semanticversion": {
             "description": "The version number of the schema in major.minor.patch format.",
             "type": "string",
-            "pattern": "^[0-9]{1,}\\.[0-9]{1,}\\.[0-9]{1,}$"
+            "pattern": "^[0-9]{1,}.[0-9]{1,}.[0-9]{1,}$"
         },
         "iddef": {
             "type": "string",
             "maxLength": 70,
-            "pattern": "^[A-Za-z]{2,}\\.[A-Za-z]{2,}$"
+            "pattern": "^[A-Za-z]{2,}.[A-Za-z]{2,}"
         },
         "contentitem": {
             "description": "Represents an item of the content list defining the sub manifest and baseurl",
@@ -3170,7 +3035,7 @@
         },
         "actionsStripItemBindingInfo": {
             "type": "object",
-            "description": "Binding info for items of type actionsStripItem",
+            "description": "[Experimental] Binding info for items of type actionsStripItem",
             "additionalProperties": false,
             "properties": {
                 "template": {
@@ -3178,172 +3043,6 @@
                 },
                 "path": {
                     "type": "string"
-                }
-            }
-        },
-        "MicroChart.Column.Columns.Binding": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "path",
-                "template"
-            ],
-            "properties": {
-                "path": {
-                    "description": "The binding path to the columns data",
-                    "type": "string"
-                },
-                "template": {
-                    "description": "The template used for each column",
-                    "$ref": "#/$defs/MicroChart.Column.Column"
-                }
-            }
-        },
-        "MicroChart.Column.Column": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "color": {
-                    "description": "The color of the column",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "label": {
-                    "description": "The label of the column",
-                    "type": "string"
-                },
-                "displayValue": {
-                    "description": "The value, which will be displayed as a text for the column",
-                    "type": "string"
-                },
-                "value": {
-                    "description": "The actual value of the column",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
-        "MicroChart.Line.Lines.Binding": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "path",
-                "template"
-            ],
-            "properties": {
-                "path": {
-                    "description": "The binding path to the lines data",
-                    "type": "string"
-                },
-                "template": {
-                    "description": "The template used for each line",
-                    "$ref": "#/$defs/MicroChart.Line.Line"
-                }
-            }
-        },
-        "MicroChart.Line.Line": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "color": {
-                    "description": "The color of the line",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "showPoints": {
-                    "description": "Defines whether the points of the line are shown",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "lineType": {
-                    "description": "The type of the line (for example 'Solid' or 'Dotted')",
-                    "type": "string"
-                },
-                "points": {
-                    "description": "The points of the line. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Line.Point"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Line.Points.Binding"
-                        }
-                    ]
-                }
-            }
-        },
-        "MicroChart.Line.Points.Binding": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "path",
-                "template"
-            ],
-            "properties": {
-                "path": {
-                    "description": "The binding path to the points data",
-                    "type": "string"
-                },
-                "template": {
-                    "description": "The template used for each point",
-                    "$ref": "#/$defs/MicroChart.Line.Point"
-                }
-            }
-        },
-        "MicroChart.Line.Point": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "x": {
-                    "description": "The value on the X axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "y": {
-                    "description": "The value on the Y axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
                 }
             }
         },
@@ -3413,403 +3112,6 @@
                 }
             }
         },
-        "MicroChart.Radial": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "Radial"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "color": {
-                    "description": "The color of the completed part of the chart",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "total": {
-                    "description": "The total value of the chart. Used together with 'fraction' to calculate the percentage",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "fraction": {
-                    "description": "The fraction value. Used together with 'total' to calculate the percentage",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "percentage": {
-                    "description": "The percentage shown by the chart. Alternative to providing 'total' and 'fraction'",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "showPercentageSymbol": {
-                    "description": "Defines whether the percentage symbol is shown",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "MicroChart.HarveyBall": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "HarveyBall"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "color": {
-                    "description": "The color of the fraction slice",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "total": {
-                    "description": "The total value of the chart",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "totalScale": {
-                    "description": "The scaling suffix appended to the total value",
-                    "type": "string"
-                },
-                "showTotal": {
-                    "description": "Defines whether the total value is shown",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "fraction": {
-                    "description": "The fraction value shown as a colored slice",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "fractionScale": {
-                    "description": "The scaling suffix appended to the fraction value",
-                    "type": "string"
-                },
-                "fractionLabel": {
-                    "description": "The label displayed for the fraction. Overrides the default label",
-                    "type": "string"
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "MicroChart.Column": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "Column"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "leftTopLabel": {
-                    "description": "The top label on the left side of the chart",
-                    "type": "string"
-                },
-                "leftBottomLabel": {
-                    "description": "The bottom label on the left side of the chart",
-                    "type": "string"
-                },
-                "rightTopLabel": {
-                    "description": "The top label on the right side of the chart",
-                    "type": "string"
-                },
-                "rightBottomLabel": {
-                    "description": "The bottom label on the right side of the chart",
-                    "type": "string"
-                },
-                "columns": {
-                    "description": "The columns of the chart. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Column.Column"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Column.Columns.Binding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "MicroChart.Line": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "Line"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "color": {
-                    "description": "The color of the line. Used as a fallback when the line does not define its own color",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "maxXValue": {
-                    "description": "The maximum value of the X axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "minXValue": {
-                    "description": "The minimum value of the X axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "maxYValue": {
-                    "description": "The maximum value of the Y axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "minYValue": {
-                    "description": "The minimum value of the Y axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "threshold": {
-                    "description": "The threshold value, displayed as a horizontal line",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "showThresholdLine": {
-                    "description": "Defines whether the threshold line is displayed. Only visible with size 'S'",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "leftTopLabel": {
-                    "description": "The top label on the left side of the chart",
-                    "type": "string"
-                },
-                "leftBottomLabel": {
-                    "description": "The bottom label on the left side of the chart",
-                    "type": "string"
-                },
-                "rightTopLabel": {
-                    "description": "The top label on the right side of the chart",
-                    "type": "string"
-                },
-                "rightBottomLabel": {
-                    "description": "The bottom label on the right side of the chart",
-                    "type": "string"
-                },
-                "points": {
-                    "description": "The points of the chart. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Line.Point"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Line.Points.Binding"
-                        }
-                    ]
-                },
-                "lines": {
-                    "description": "The lines of the chart. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Line.Line"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Line.Lines.Binding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
         "MicroChart.StackedBar": {
             "type": "object",
             "additionalProperties": false,
@@ -3873,21 +3175,6 @@
                     "description": "Represents the type of the MicroChart",
                     "type": "string",
                     "const": "Bullet"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
                 },
                 "value": {
                     "description": "The actual value shown as a colored horizontal bar",
@@ -3963,6 +3250,25 @@
                 "visible": {
                     "description": "Represents the visibility of the chart",
                     "$ref": "#/$defs/visibility"
+                }
+            }
+        },
+        "MicroChart.Generic": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "description": "Represents the type of the MicroChart",
+                    "type": "string",
+                    "enum": [
+                        "Line",
+                        "Column",
+                        "HarveyBall",
+                        "Radial"
+                    ]
                 }
             }
         },
@@ -4191,7 +3497,7 @@
             }
         },
         "extension": {
-            "description": "Represents attributes, needed to get data via extension",
+            "description": "[Experimental] Represents attributes, needed to get data via extension",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -4207,6 +3513,28 @@
                     "type": "array"
                 }
             }
+        },
+        "service_0": {
+            "description": "Represents service that will be used for actions",
+            "oneOf": [
+                {
+                    "description": "Represents name of the Service to be used for the action",
+                    "type": "string"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "name": {
+                            "description": "Represents name of the Service to be used for the action",
+                            "type": "string"
+                        },
+                        "parameters": {
+                            "type": "object"
+                        }
+                    }
+                }
+            ]
         },
         "request": {
             "description": "Represents request attributes",
@@ -4685,17 +4013,6 @@
                         }
                     ]
                 },
-                "inverted": {
-                    "description": "Specifies whether the background color reflects the set \"state\" instead of the control's text",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
                 "url": {
                     "description": "[Deprecated] Defines the URL string",
                     "deprecated": true,
@@ -4753,27 +4070,6 @@
                 "customStateIcon": {
                     "description": "The custom state icon",
                     "type": "string"
-                },
-                "importance": {
-                    "description": "Specifies the column's significance, affecting its behavior in responsive design.",
-                    "oneOf": [
-                        {
-                            "enum": [
-                                "None",
-                                "Low",
-                                "Medium",
-                                "High"
-                            ],
-                            "default": "None"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "autoPopinWidth": {
-                    "description": "Sets the minimum width threshold for displaying the column in the pop-in area.",
-                    "type": "number"
                 }
             }
         },
@@ -4882,36 +4178,6 @@
                 }
             }
         },
-        "ContentType.Object.Item.RadioButtonItemTemplate": {
-            "description": "Template for radio button group items",
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "enabled"
-            ],
-            "properties": {
-                "title": {
-                    "description": "The title of the radio button option",
-                    "type": "string"
-                },
-                "key": {
-                    "description": "The unique key of the radio button option",
-                    "type": "string"
-                },
-                "enabled": {
-                    "description": "Whether the radio button option is enabled",
-                    "oneOf": [
-                        {
-                            "type": "boolean",
-                            "default": true
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
         "ContentType.Object.Item.ComboBoxItemTemplate": {
             "description": "Template for combo box items",
             "type": "object",
@@ -5015,46 +4281,6 @@
             ],
             "default": "_blank"
         },
-        "ContentType.Object.Item.ValueEntry": {
-            "description": "Represents a single value entry within the valueEntries array of an Object group item",
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "value"
-            ],
-            "properties": {
-                "value": {
-                    "description": "The text value to display",
-                    "type": "string"
-                },
-                "tooltip": {
-                    "description": "Tooltip for the link",
-                    "type": "string"
-                },
-                "actions": {
-                    "description": "Actions for this specific value entry",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/$defs/action"
-                    }
-                },
-                "visible": {
-                    "description": "Visibility of this value entry",
-                    "$ref": "#/$defs/visibility"
-                },
-                "maxLines": {
-                    "description": "Maximum number of lines for the value",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
         "ContentType.Object.Item": {
             "description": "Represents a single item of information. It can contain label, value and image",
             "type": "object",
@@ -5103,13 +4329,6 @@
                         }
                     ]
                 },
-                "valueEntries": {
-                    "description": "An array of value objects, each with its own value, tooltip, actions, and visibility. Takes precedence over 'value' when both are provided. Works only with items of the type 'Default'.",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/$defs/ContentType.Object.Item.ValueEntry"
-                    }
-                },
                 "tooltip": {
                     "description": "Defines the tooltip of the link",
                     "type": "string"
@@ -5130,7 +4349,6 @@
                                 "Duration",
                                 "DateRange",
                                 "RatingIndicator",
-                                "RadioButtonGroup",
                                 "phone",
                                 "email",
                                 "link",
@@ -5279,19 +4497,8 @@
                     "type": "string"
                 },
                 "selectedKey": {
-                    "description": "Defines the initially selected key from the given options for combo box or radio button group",
+                    "description": "Defines the initially selected key from the given options for combo box",
                     "type": "string"
-                },
-                "selectedIndex": {
-                    "description": "Defines the initially selected index for radio button group",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
                 },
                 "placeholder": {
                     "description": "Placeholder for items of type 'Input', 'TextArea', 'ComboBox', 'Duration' and 'DateRange'",
@@ -5303,21 +4510,14 @@
                 },
                 "item": {
                     "type": "object",
-                    "description": "Binding info for combo box or radio button group items",
+                    "description": "Binding info for combo box items",
                     "required": [
                         "template"
                     ],
                     "additionalProperties": false,
                     "properties": {
                         "template": {
-                            "oneOf": [
-                                {
-                                    "$ref": "#/$defs/ContentType.Object.Item.ComboBoxItemTemplate"
-                                },
-                                {
-                                    "$ref": "#/$defs/ContentType.Object.Item.RadioButtonItemTemplate"
-                                }
-                            ]
+                            "$ref": "#/$defs/ContentType.Object.Item.ComboBoxItemTemplate"
                         },
                         "path": {
                             "description": "Defines the path to the structure holding the data about the items",
@@ -5466,7 +4666,7 @@
                     }
                 },
                 "titleMaxLines": {
-                    "description": "Limits the number of lines for wrapping the group title",
+                    "description": "[Experimental] Limits the number of lines for wrapping the group title",
                     "oneOf": [
                         {
                             "type": "number"
@@ -5478,7 +4678,7 @@
                     "default": 1
                 },
                 "labelWrapping": {
-                    "description": "Determines whether the labels of the group items will be wrapped",
+                    "description": "[Experimental] Determines whether the labels of the group items will be wrapped",
                     "oneOf": [
                         {
                             "type": "boolean"
@@ -5487,7 +4687,7 @@
                             "$ref": "#/$defs/simpleBinding"
                         }
                     ],
-                    "default": true
+                    "default": false
                 },
                 "items": {
                     "description": "Represents items of information",
@@ -5501,20 +4701,12 @@
                     "$ref": "#/$defs/visibility"
                 },
                 "alignment": {
-                    "description": "Alignment of the group",
+                    "description": "[Experimental] Alignment of the group",
                     "enum": [
                         "Default",
                         "Stretch"
                     ],
                     "default": "Default"
-                },
-                "itemsLayout": {
-                    "description": "Defines how the items inside the group are laid out. \"Vertical\" stacks each label/value pair on its own row (default). \"Horizontal\" arranges the pairs side by side and wraps them onto multiple rows when there is not enough width. In order to have horizontal layout, you need to set the `alignment` property to \"Stretch\".",
-                    "enum": [
-                        "Vertical",
-                        "Horizontal"
-                    ],
-                    "default": "Vertical"
                 }
             }
         },
@@ -5778,7 +4970,7 @@
                     "type": "string"
                 },
                 "size": {
-                    "description": "The size of the icon",
+                    "description": "[Experimental] The size of the icon",
                     "oneOf": [
                         {
                             "enum": [
@@ -6136,25 +5328,16 @@
             "default": "Neutral"
         },
         "MicroChart": {
-            "description": "Describes the attributes of the MicroChart",
+            "description": "[Experimental] Describes MicroChart attributes",
             "oneOf": [
+                {
+                    "$ref": "#/$defs/MicroChart.Generic"
+                },
                 {
                     "$ref": "#/$defs/MicroChart.Bullet"
                 },
                 {
                     "$ref": "#/$defs/MicroChart.StackedBar"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.Line"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.Column"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.HarveyBall"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.Radial"
                 }
             ]
         },
@@ -6433,17 +5616,6 @@
                         }
                     ]
                 },
-                "navigationArrow": {
-                    "description": "Indicates whether a navigation arrow is shown for the item or row. Applicable only to actions of type Navigation.",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
                 "enabled": {
                     "description": "Represents the state of the action",
                     "oneOf": [
@@ -6455,8 +5627,11 @@
                         }
                     ]
                 },
+                "service": {
+                    "$ref": "#/$defs/service"
+                },
                 "url": {
-                    "description": "[Deprecated] Represents the URL that will be used as navigation target",
+                    "description": "[Deprecated] Represents the URL that will be used as navigation target if no service is provided",
                     "deprecated": true,
                     "type": "string"
                 },
@@ -6591,7 +5766,7 @@
                     }
                 },
                 "titleMaxLines": {
-                    "description": "Limit the number of lines for the title",
+                    "description": "[Experimental] Limit the number of lines for the title",
                     "oneOf": [
                         {
                             "type": "number"
@@ -6620,7 +5795,7 @@
                     "deprecated": true
                 },
                 "subtitleMaxLines": {
-                    "description": "Limit the number of lines for the sub title",
+                    "description": "[Experimental] Limit the number of lines for the sub title",
                     "oneOf": [
                         {
                             "type": "number"
@@ -6682,7 +5857,7 @@
                     "type": "string"
                 },
                 "detailsMaxLines": {
-                    "description": "Limit the number of lines for the details text",
+                    "description": "[Experimental] Limit the number of lines for the details text",
                     "oneOf": [
                         {
                             "type": "number"
@@ -6711,7 +5886,7 @@
                     "deprecated": true
                 },
                 "wrappingType": {
-                    "description": "The wrapping type for texts inside the header",
+                    "description": "[Experimental] The wrapping type for texts inside the header",
                     "$ref": "#/$defs/wrappingType"
                 },
                 "visible": {
@@ -6719,7 +5894,7 @@
                     "$ref": "#/$defs/visibility"
                 },
                 "infoSection": {
-                    "description": "Represents the info section of the header",
+                    "description": "[Experimental] Represents the info section of the header",
                     "$ref": "#/$defs/HeaderType.InfoSection"
                 },
                 "chart": {
@@ -6748,7 +5923,7 @@
                     }
                 },
                 "titleMaxLines": {
-                    "description": "Limit the number of lines for the title",
+                    "description": "[Experimental] Limit the number of lines for the title",
                     "oneOf": [
                         {
                             "type": "number"
@@ -6790,7 +5965,7 @@
                     "default": 2
                 },
                 "subtitleMaxLines": {
-                    "description": "Limit the number of lines for the sub title",
+                    "description": "[Experimental] Limit the number of lines for the sub title",
                     "oneOf": [
                         {
                             "type": "number"
@@ -6825,7 +6000,7 @@
                     "deprecated": true
                 },
                 "wrappingType": {
-                    "description": "The wrapping type for texts inside the header",
+                    "description": "[Experimental] The wrapping type for texts inside the header",
                     "$ref": "#/$defs/wrappingType"
                 },
                 "visible": {
@@ -6833,7 +6008,7 @@
                     "$ref": "#/$defs/visibility"
                 },
                 "infoSection": {
-                    "description": "Represents the info section of the header",
+                    "description": "[Experimental] Represents the info section of the header",
                     "$ref": "#/$defs/HeaderType.InfoSection"
                 }
             }
@@ -7093,48 +6268,6 @@
                         }
                     }
                 },
-                "autoPopinMode": {
-                    "description": "Controls the table's auto pop-in mode. When true, columns automatically adjust based on available space. When false, manually set 'autoPopinWidth' for each column.",
-                    "oneOf": [
-                        {
-                            "type": "boolean",
-                            "default": false
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "hiddenInPopin": {
-                    "description": "Specifies columns to hide rather than move into the pop-in area, based on importance.",
-                    "type": "array",
-                    "items": {
-                        "type": "string",
-                        "enum": [
-                            "None",
-                            "Low",
-                            "Medium",
-                            "High"
-                        ]
-                    }
-                },
-                "popinLayout": {
-                    "description": "Sets the layout style for rendering table pop-in rows.",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "Block",
-                                "GridSmall",
-                                "GridLarge"
-                            ],
-                            "default": "Block"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
                 "maxItems": {
                     "description": "Represents number of items",
                     "oneOf": [
@@ -7199,7 +6332,7 @@
             }
         },
         "ContentType.AnalyticsCloud": {
-            "description": "[RESTRICTED] Represents SAP Analytics Cloud content attributes",
+            "description": "Represents SAP Analytics Cloud content attributes",
             "type": "object",
             "additionalProperties": true
         },
@@ -7224,7 +6357,7 @@
                     ]
                 },
                 "chartProperties": {
-                    "description": "Chart configuration",
+                    "description": "[Experimental] Chart configuration",
                     "oneOf": [
                         {
                             "type": "object"
@@ -7326,7 +6459,6 @@
                     }
                 },
                 "actionableArea": {
-                    "description": "Defines which part of the content triggers the configured actions",
                     "oneOf": [
                         {
                             "enum": [
@@ -7380,18 +6512,6 @@
                             }
                         }
                     }
-                },
-                "tooltips": {
-                    "description": "Visualize the tooltips that are generated by Viz charts.",
-                    "oneOf": [
-                        {
-                            "type": "boolean",
-                            "default": false
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
                 }
             }
         },
@@ -7572,101 +6692,6 @@
                 "visible": {
                     "description": "Determines whether the item is visible",
                     "$ref": "#/$defs/visibility"
-                },
-                "preferIcon": {
-                    "description": "Defines whether the button will shown icon only when placed in the visible area. This will save space in the actions strip. When in the overflow area, it will always show both icon and text",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
-        "badgeDefinition": {
-            "description": "Defines a single badge with its properties",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "text": {
-                    "description": "The text to display in the badge",
-                    "type": "string"
-                },
-                "icon": {
-                    "description": "Optional icon URI (e.g., 'sap-icon://status-in-process')",
-                    "type": "string"
-                },
-                "state": {
-                    "description": "Color indication for the badge. Supports sap.ui.core.IndicationColor (Indication01-20) and sap.ui.core.ValueState values. Default is 'Indication05'",
-                    "oneOf": [
-                        {
-                            "enum": [
-                                "Indication01",
-                                "Indication02",
-                                "Indication03",
-                                "Indication04",
-                                "Indication05",
-                                "Indication06",
-                                "Indication07",
-                                "Indication08",
-                                "Indication09",
-                                "Indication10",
-                                "Indication11",
-                                "Indication12",
-                                "Indication13",
-                                "Indication14",
-                                "Indication15",
-                                "Indication16",
-                                "Indication17",
-                                "Indication18",
-                                "Indication19",
-                                "Indication20",
-                                "Success",
-                                "Error",
-                                "Warning",
-                                "Information",
-                                "None"
-                            ],
-                            "default": "Indication05"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Whether the badge is initially visible. Default is true",
-                    "oneOf": [
-                        {
-                            "type": "boolean",
-                            "default": true
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "visibilityMode": {
-                    "description": "Defines the visibility behavior. 'Disappear' hides the badge on interaction (default), 'Persist' keeps it visible",
-                    "oneOf": [
-                        {
-                            "enum": [
-                                "Disappear",
-                                "Persist"
-                            ],
-                            "default": "Disappear"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "announcementText": {
-                    "description": "Custom accessibility announcement text for screen readers",
-                    "type": "string"
                 }
             }
         },
@@ -7701,6 +6726,9 @@
                         "array"
                     ],
                     "additionalProperties": true
+                },
+                "service": {
+                    "$ref": "#/$defs/service"
                 },
                 "updateInterval": {
                     "description": "Represents interval in seconds, after which a new data request will be triggered",
@@ -7814,7 +6842,7 @@
             }
         },
         "Configuration.FilterType.ComboBox": {
-            "description": "ComboBox filter",
+            "description": "[Experimental] ComboBox filter",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -8092,17 +7120,12 @@
                 "description": {
                     "description": "Description of the parameter for user-friendly visualization in the design-time editor",
                     "type": "string"
-                },
-                "ignoreBinding": {
-                    "description": "If true, the parameter value is taken verbatim and is not processed as a binding expression. Use this for values that contain literal curly braces, e.g. stringified JSON. Note: {context>/...} bindings inside the value will not be resolved when this flag is set.",
-                    "type": "boolean",
-                    "default": false
                 }
             }
         },
         "simpleBinding": {
             "type": "string",
-            "pattern": "^\\{.*\\}$"
+            "pattern": "\\{.*\\}"
         },
         "definingRequest": {
             "type": "object",
@@ -8293,9 +7316,7 @@
                     "type": "string",
                     "enum": [
                         "auto"
-                    ],
-                    "deprecated": true,
-                    "description": "[Deprecated] Value auto is deprecated"
+                    ]
                 }
             ]
         },
@@ -8417,18 +7438,9 @@
                     }
                 },
                 "showTimeAxis": {
-                    "description": "[Deprecated] Represents the flag to enable/disable time axis for analytical timeseries cards",
+                    "description": "Represents the flag to enable/disable time axis for analytical timeseries cards",
                     "type": "boolean",
-                    "default": true,
-                    "anyOf": [
-                        {
-                            "const": true
-                        },
-                        {
-                            "const": false,
-                            "deprecated": true
-                        }
-                    ]
+                    "default": false
                 },
                 "valueSelectionInfo": {
                     "description": "Represents things like people, number of items",
@@ -8534,11 +7546,6 @@
                     "description": "Represents the flag to enable/disable individual card's functionality to add them to insight",
                     "type": "boolean",
                     "default": true
-                },
-                "enableTextWrapping": {
-                    "description": "Represents the flag to enable/disable text wrapping for list and table cards",
-                    "type": "boolean",
-                    "default": false
                 },
                 "showRefresh": {
                     "description": "Represents the flag to show/hide individual card's functionality to refresh the card",
@@ -10084,7 +9091,7 @@
         "resourceRoot": {
             "description": "Represents the resource root path relative to the application root. Used to define custom resource paths for loading modules and resources",
             "type": "string",
-            "pattern": "^((\\.\\/)?\\w+\\/?)+$"
+            "pattern": "^((\\.(?!\\.)\\/)?\\w+\\/?)+$"
         },
         "model": {
             "description": "Represents sapui5 model name",

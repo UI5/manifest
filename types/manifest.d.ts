@@ -726,6 +726,7 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.48.0"
     | "1.49.0"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
     | "1.52.0"
     | "1.53.0"
@@ -734,45 +735,39 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.56.0"
     | "1.57.0"
     | "1.58.0"
+    | "1.58.1"
     | "1.59.0"
     | "1.60.0"
     | "1.61.0"
+    | "1.61.1"
     | "1.62.0"
     | "1.63.0"
     | "1.64.0"
     | "1.65.0"
     | "1.66.0"
+    | "1.67.0"
     | "1.67.2"
     | "1.68.0"
+    | "1.68.1"
+    | "1.68.2"
     | "1.69.0"
+    | "1.70.0"
     | "1.70.1"
     | "1.71.0"
     | "1.72.0"
+    | "1.72.2"
+    | "1.72.3"
+    | "1.73.0"
     | "1.73.1"
+    | "1.74.0"
+    | "1.75.0"
     | "1.75.1"
     | "1.76.0"
     | "1.77.0"
     | "1.78.0"
     | "1.79.0"
     | "1.80.0"
-    | "1.80.1"
-    | "1.81.0"
-    | "1.81.1"
-    | "1.82.0"
-    | "1.83.0"
-    | "1.83.1"
-    | "1.84.0"
-    | "1.85.0"
-    | "1.86.0"
-    | "1.87.0"
-    | "1.88.0"
-    | "1.89.0"
-    | "1.90.0"
-    | "1.91.0"
-    | "1.91.1"
-    | "1.91.2"
-    | "1.91.4"
-    | "1.92.0";
+    | "1.80.1";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
    */
@@ -808,7 +803,6 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
   "sap.artifact"?: JSONSchemaForSAPARTIFACTNamespace;
   "sap.bpa.task"?: JSONSchemaForSapBpaTaskNamespace;
   "sap.cards.ap"?: JSONSchemaForSapCardsApNamespace;
-  "sap.fe.mobile"?: JSONSchemaForSAPFEMOBILENamespace;
 }
 /**
  * Represents general application attributes
@@ -838,8 +832,7 @@ export interface JSONSchemaForSAPAPPNamespace {
     | "1.18.0"
     | "1.19.0"
     | "1.20.0"
-    | "1.21.0"
-    | "1.21.1";
+    | "1.21.0";
   /**
    * Represents the template from which the app was generated
    */
@@ -2030,10 +2023,6 @@ export interface JSONSchemaForSAPPLATFORMCFNamespace {
    */
   _version?: "1.1.0" | "1.2.0";
   /**
-   * Specifies the SAPUI5 version used to load and run the application in SAP Build Work Zone. The UI5 version consists of [major, minor, patch]. You can replace the patch numeric value with an X, x, or *. For example, use 'ui5VersionNumber': '1.136.x' to get automatic updates of all patches of version 1.136.
-   */
-  ui5VersionNumber?: string;
-  /**
    * Represents the authorization scope of the application
    */
   oAuthScopes?: string[];
@@ -2652,8 +2641,7 @@ export interface JSONSchemaForSAPOVPNamespace {
     | "1.10.0"
     | "1.11.0"
     | "1.12.0"
-    | "1.13.0"
-    | "1.14.0";
+    | "1.13.0";
   /**
    * Represents the name of global filter OData model, which  contains entities definition that are relevant for global filters
    */
@@ -2758,72 +2746,6 @@ export interface JSONSchemaForSAPOVPNamespace {
       [k: string]: unknown;
     };
     [k: string]: unknown;
-  };
-  /**
-   * Specifies the configuration of filter fields, mapped by annotation path. Supported in OData V4 only.
-   */
-  controlConfiguration?: {
-    /**
-     * Defines the configuration for a specific annotation path
-     *
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^@[a-zA-Z0-9_\.\-\/]*$".
-     */
-    [k: string]: {
-      /**
-       * Defines the configuration for filter fields
-       */
-      filterFields?: {
-        /**
-         * Defines the configuration for a specific filter field
-         *
-         * This interface was referenced by `undefined`'s JSON-Schema definition
-         * via the `patternProperty` "^[a-zA-Z0-9_\.\-]*$".
-         */
-        [k: string]: {
-          /**
-           * Defines the settings for a specific filter field
-           */
-          settings?: {
-            /**
-             * Defines the default values for the filter field
-             */
-            defaultValues?: {
-              /**
-               * Specifies the default semantic date operator
-               */
-              operator?: string;
-              /**
-               * Specifies additional values for the operator
-               */
-              values?: unknown[];
-              [k: string]: unknown;
-            }[];
-            /**
-             * Defines how operators are configured for the filter field
-             */
-            operatorConfiguration?: {
-              /**
-               * Specifies the key information
-               */
-              path?: string;
-              /**
-               * Specifies one or more operator values, separated by commas
-               */
-              equals?: string;
-              /**
-               * Flag to exclude or include matched operators
-               */
-              exclude?: boolean;
-              [k: string]: unknown;
-            }[];
-            [k: string]: unknown;
-          };
-          [k: string]: unknown;
-        };
-      };
-      [k: string]: unknown;
-    };
   };
   /**
    * Represents the object to define data loading behaviour for an overview page application
@@ -2932,9 +2854,9 @@ export interface CardSetting {
    */
   subTitle?: string;
   /**
-   * [Deprecated] Represents the flag to enable/disable time axis for analytical timeseries cards
+   * Represents the flag to enable/disable time axis for analytical timeseries cards
    */
-  showTimeAxis?: (true | false) & boolean;
+  showTimeAxis?: boolean;
   /**
    * Represents things like people, number of items
    */
@@ -3009,10 +2931,6 @@ export interface CardSetting {
    * Represents the flag to enable/disable individual card's functionality to add them to insight
    */
   enableAddToInsights?: boolean;
-  /**
-   * Represents the flag to enable/disable text wrapping for list and table cards
-   */
-  enableTextWrapping?: boolean;
   /**
    * Represents the flag to show/hide individual card's functionality to refresh the card
    */
@@ -3589,10 +3507,6 @@ export interface JSONSchemaForSAPCLOUDNamespace {
    * Specify if the UI can be accessed from a different space than origin development space
    */
   public?: boolean;
-  /**
-   * Provides the background image for the custom visualization. The URL of the image must be relative to the location of the component.js file
-   */
-  backgroundImageRelativeToComponent?: string;
 }
 /**
  * Represents general package attributes. Experimental, will be detailed in the future
@@ -3878,19 +3792,5 @@ export interface ManifestSettings {
    * Represents a switch to hide actions from the shared card
    */
   hideActions?: boolean;
-  [k: string]: unknown;
-}
-/**
- * Represents specific attributes for Fiori Elements Mobile
- */
-export interface JSONSchemaForSAPFEMOBILENamespace {
-  /**
-   * Represents attributes format version. It is managed by namespace owner
-   */
-  _version?: "1.0.0";
-  /**
-   * Enables Fiori Elements mobile phone optimizations for the application.
-   */
-  enableMobileExperience?: boolean;
   [k: string]: unknown;
 }
