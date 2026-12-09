@@ -10,20 +10,6 @@ This JSON schema for the UI5 manifest is meant to be referenced in the [JSON Sch
 
 TypeScript type definitions are available for schema code completion, documentation, and type checking within IDEs.
 
-## Mapping types
-
-`MappingFile` describes `mapping.json`, including the schema versions supported by each UI5 release and the optional legacy entries:
-
-```ts
-import type { MappingFile } from "@ui5/manifest";
-import mappingJson from "@ui5/manifest/mapping.json" with { type: "json" };
-
-const mapping: MappingFile = mappingJson;
-const schemaVersion = mapping.$byUI5Version["1.155"].maxSchemaVersion["2"];
-```
-
-`UI5VersionEntry` and `MaxSchemaVersion` are also exported. Prefer `$byUI5Version` over the legacy `latest` and top-level UI5 version entries when selecting a schema major.
-
 ## Validation API
 
 The package exports a runtime validation API so you can validate a manifest against a UI5 manifest schema programmatically. By default it validates against the `schema.json` shipped with this package — you don't need to load a schema yourself:
