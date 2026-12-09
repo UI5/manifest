@@ -46,7 +46,62 @@
                 "1.26.0",
                 "1.27.0",
                 "1.28.0",
-                "1.28.1"
+                "1.29.0",
+                "1.30.0",
+                "1.31.0",
+                "1.32.0",
+                "1.33.0",
+                "1.34.0",
+                "1.35.0",
+                "1.36.0",
+                "1.37.0",
+                "1.38.0",
+                "1.39.0",
+                "1.40.0",
+                "1.41.0",
+                "1.42.0",
+                "1.43.0",
+                "1.44.0",
+                "1.45.0",
+                "1.46.0",
+                "1.47.0",
+                "1.48.0",
+                "1.49.0",
+                "1.50.0",
+                "1.50.1",
+                "1.51.0",
+                "1.52.0",
+                "1.53.0",
+                "1.54.0",
+                "1.55.0",
+                "1.56.0",
+                "1.57.0",
+                "1.58.0",
+                "1.58.1",
+                "1.59.0",
+                "1.60.0",
+                "1.61.0",
+                "1.61.1",
+                "1.62.0",
+                "1.63.0",
+                "1.64.0",
+                "1.65.0",
+                "1.66.0",
+                "1.67.0",
+                "1.67.2",
+                "1.68.0",
+                "1.68.1",
+                "1.68.2",
+                "1.69.0",
+                "1.70.0",
+                "1.70.1",
+                "1.71.0",
+                "1.72.0",
+                "1.72.2",
+                "1.72.3",
+                "1.73.0",
+                "1.73.1",
+                "1.74.0"
             ]
         },
         "start_url": {
@@ -80,8 +135,7 @@
                         "1.9.0",
                         "1.10.0",
                         "1.11.0",
-                        "1.12.0",
-                        "1.12.1"
+                        "1.12.0"
                     ]
                 },
                 "sourceTemplate": {
@@ -386,8 +440,7 @@
                                 "1.11.0",
                                 "1.12.0",
                                 "1.13.0",
-                                "1.14.0",
-                                "1.15.0"
+                                "1.14.0"
                             ]
                         },
                         "resources": {
@@ -702,10 +755,6 @@
                         "1.2.0"
                     ]
                 },
-                "ui5VersionNumber": {
-                    "description": "Specifies the SAPUI5 version used to load and run the application in SAP Build Work Zone. The UI5 version consists of [major, minor, patch]. You can replace the patch numeric value with an X, x, or *. For example, use 'ui5VersionNumber': '1.136.x' to get automatic updates of all patches of version 1.136.",
-                    "type": "string"
-                },
                 "oAuthScopes": {
                     "description": "Represents the authorization scope of the application",
                     "type": "array",
@@ -954,10 +1003,7 @@
                         "1.8.0",
                         "1.9.0",
                         "1.10.0",
-                        "1.11.0",
-                        "1.12.0",
-                        "1.13.0",
-                        "1.14.0"
+                        "1.11.0"
                     ]
                 },
                 "globalFilterModel": {
@@ -1007,16 +1053,10 @@
                 "containerLayout": {
                     "description": "Represents the layout of the card container",
                     "type": "string",
-                    "default": "resizable",
-                    "oneOf": [
-                        {
-                            "const": "resizable"
-                        },
-                        {
-                            "const": "fixed",
-                            "deprecated": true,
-                            "description": "[Deprecated] Value fixed is deprecated"
-                        }
+                    "default": "fixed",
+                    "enum": [
+                        "fixed",
+                        "resizable"
                     ]
                 },
                 "showDateInRelativeFormat": {
@@ -1097,75 +1137,6 @@
                                     "patternProperties": {
                                         "^[a-zA-Z0-9_\\.\\-]*$": {
                                             "$ref": "#/$defs/filterFieldName"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                },
-                "controlConfiguration": {
-                    "description": "Specifies the configuration of filter fields, mapped by annotation path. Supported in OData V4 only.",
-                    "type": "object",
-                    "patternProperties": {
-                        "^@[a-zA-Z0-9_\\.\\-\\/]*$": {
-                            "description": "Defines the configuration for a specific annotation path",
-                            "type": "object",
-                            "properties": {
-                                "filterFields": {
-                                    "description": "Defines the configuration for filter fields",
-                                    "type": "object",
-                                    "patternProperties": {
-                                        "^[a-zA-Z0-9_\\.\\-]*$": {
-                                            "description": "Defines the configuration for a specific filter field",
-                                            "type": "object",
-                                            "properties": {
-                                                "settings": {
-                                                    "description": "Defines the settings for a specific filter field",
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "defaultValues": {
-                                                            "description": "Defines the default values for the filter field",
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "operator": {
-                                                                        "description": "Specifies the default semantic date operator",
-                                                                        "type": "string"
-                                                                    },
-                                                                    "values": {
-                                                                        "description": "Specifies additional values for the operator",
-                                                                        "type": "array"
-                                                                    }
-                                                                }
-                                                            }
-                                                        },
-                                                        "operatorConfiguration": {
-                                                            "description": "Defines how operators are configured for the filter field",
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "path": {
-                                                                        "description": "Specifies the key information",
-                                                                        "type": "string"
-                                                                    },
-                                                                    "equals": {
-                                                                        "description": "Specifies one or more operator values, separated by commas",
-                                                                        "type": "string"
-                                                                    },
-                                                                    "exclude": {
-                                                                        "description": "Flag to exclude or include matched operators",
-                                                                        "type": "boolean",
-                                                                        "default": true
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
                                         }
                                     }
                                 }
@@ -1567,10 +1538,6 @@
                     "description": "Specify if the UI can be accessed from a different space than origin development space",
                     "type": "boolean",
                     "default": false
-                },
-                "backgroundImageRelativeToComponent": {
-                    "description": "Provides the background image for the custom visualization. The URL of the image must be relative to the location of the component.js file",
-                    "type": "string"
                 }
             }
         }
@@ -1765,9 +1732,7 @@
                     "type": "string",
                     "enum": [
                         "auto"
-                    ],
-                    "deprecated": true,
-                    "description": "[Deprecated] Value auto is deprecated"
+                    ]
                 }
             ]
         },
@@ -1888,20 +1853,6 @@
                         "comment": "Card subtitle which is displayed in the card header"
                     }
                 },
-                "showTimeAxis": {
-                    "description": "[Deprecated] Represents the flag to enable/disable time axis for analytical timeseries cards",
-                    "type": "boolean",
-                    "default": true,
-                    "anyOf": [
-                        {
-                            "const": true
-                        },
-                        {
-                            "const": false,
-                            "deprecated": true
-                        }
-                    ]
-                },
                 "valueSelectionInfo": {
                     "description": "Represents things like people, number of items",
                     "type": "string",
@@ -2006,11 +1957,6 @@
                     "description": "Represents the flag to enable/disable individual card's functionality to add them to insight",
                     "type": "boolean",
                     "default": true
-                },
-                "enableTextWrapping": {
-                    "description": "Represents the flag to enable/disable text wrapping for list and table cards",
-                    "type": "boolean",
-                    "default": false
                 },
                 "showRefresh": {
                     "description": "Represents the flag to show/hide individual card's functionality to refresh the card",
@@ -2586,7 +2532,6 @@
             }
         },
         "actualTargetAdditionComponentUsage": {
-            "description": "Represents target configuration properties for component usage routing scenarios where targets reference reusable components",
             "type": "object",
             "required": [
                 "usage",
@@ -2616,7 +2561,6 @@
             }
         },
         "actualTargetAdditionStandard": {
-            "description": "Represents the target configuration properties for modern routing implementations with view or component targets",
             "type": "object",
             "required": [
                 "name"
@@ -2635,7 +2579,7 @@
                     "type": "string"
                 },
                 "type": {
-                    "description": "Represents the type of the target: View or Component",
+                    "description": "Represents the type of the type View or Component",
                     "type": "string",
                     "enum": [
                         "View",
@@ -2650,7 +2594,6 @@
             }
         },
         "legacyTargetAddition": {
-            "description": "Represents legacy target configuration properties for backward compatibility with older routing implementations",
             "type": "object",
             "required": [
                 "viewName"
@@ -2658,22 +2601,22 @@
             "properties": {
                 "viewName": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents the name of a view that will be created. Please use 'name' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewPath', 'viewLevel' as well.",
+                    "description": "[Deprecated] Represents the name of a view that will be created",
                     "type": "string"
                 },
                 "viewId": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents the id of the created view. Please use 'id' property instead together with the 'type' property set to 'View'. The same applies to 'viewName', 'viewPath', 'viewLevel' as well.",
+                    "description": "[Deprecated] Represents the id of the created view",
                     "type": "string"
                 },
                 "viewPath": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents a prefix that is prepended in front of the viewName. Please use 'path' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewLevel' as well.",
+                    "description": "[Deprecated] Represents a prefix that is prepended in front of the viewName",
                     "type": "string"
                 },
                 "viewLevel": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view. Please use 'level' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewPath' as well.",
+                    "description": "[Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view",
                     "type": "number",
                     "multipleOf": 1
                 }
@@ -2752,27 +2695,26 @@
             }
         },
         "legacyTargetAdditionWithoutRequiredProp": {
-            "description": "Represents legacy target configuration properties without required properties for more flexible backward compatibility scenarios",
             "type": "object",
             "properties": {
                 "viewName": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents the name of a view that will be created. Please use 'name' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewPath', 'viewLevel' as well.",
+                    "description": "[Deprecated] Represents the name of a view that will be created",
                     "type": "string"
                 },
                 "viewId": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents the id of the created view. Please use 'id' property instead together with the 'type' property set to 'View'. The same applies to 'viewName', 'viewPath', 'viewLevel' as well.",
+                    "description": "[Deprecated] Represents the id of the created view",
                     "type": "string"
                 },
                 "viewPath": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents a prefix that is prepended in front of the viewName. Please use 'path' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewLevel' as well.",
+                    "description": "[Deprecated] Represents a prefix that is prepended in front of the viewName",
                     "type": "string"
                 },
                 "viewLevel": {
                     "deprecated": true,
-                    "description": "[Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view. Please use 'level' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewPath' as well.",
+                    "description": "[Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view",
                     "type": "number",
                     "multipleOf": 1
                 }
@@ -2787,7 +2729,15 @@
                     "type": "string"
                 },
                 "viewType": {
-                    "$ref": "#/$defs/viewTypeDefinition"
+                    "description": "Represents the type of view that is going to be created",
+                    "type": "string",
+                    "enum": [
+                        "XML",
+                        "JSON",
+                        "JS",
+                        "HTML",
+                        "Template"
+                    ]
                 },
                 "targetParent": {
                     "description": "Represents the id of the view that contains the control specified by the 'controlId'",
@@ -2859,36 +2809,6 @@
                 },
                 {
                     "$ref": "#/$defs/routeTargetObject"
-                }
-            ]
-        },
-        "viewTypeDefinition": {
-            "description": "Represents the type of view that is going to be created",
-            "type": "string",
-            "oneOf": [
-                {
-                    "const": "XML",
-                    "description": "Value `XML` is used to create an XML view. This is the recommended view type to use. Other view types are deprecated and will be removed in future UI5 versions."
-                },
-                {
-                    "const": "JSON",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `JSON` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                },
-                {
-                    "const": "JS",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `JS` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                },
-                {
-                    "const": "HTML",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `HTML` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                },
-                {
-                    "const": "Template",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `Template` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
                 }
             ]
         },
@@ -3009,7 +2929,6 @@
             ]
         },
         "ui5setting": {
-            "description": "Represents UI5-specific settings and configuration options that can be applied to models.",
             "type": "object",
             "additionalProperties": true,
             "properties": {
@@ -3083,7 +3002,15 @@
                     "type": "string"
                 },
                 "type": {
-                    "$ref": "#/$defs/viewTypeDefinition"
+                    "description": "Represents the type of the view. Possible Values: XML, JSON, JS, HTML, Template",
+                    "type": "string",
+                    "enum": [
+                        "XML",
+                        "JSON",
+                        "JS",
+                        "HTML",
+                        "Template"
+                    ]
                 },
                 "id": {
                     "description": "Represents the id of the view",
@@ -3092,17 +3019,7 @@
                 "async": {
                     "description": "Configure the targets for asynchronous loading",
                     "type": "boolean",
-                    "default": false,
-                    "oneOf": [
-                        {
-                            "const": true
-                        },
-                        {
-                            "const": false,
-                            "deprecated": true,
-                            "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                        }
-                    ]
+                    "default": false
                 }
             }
         },
@@ -3123,17 +3040,7 @@
                                 "async": {
                                     "description": "Indicates whether the Views in routing are loaded asyncly",
                                     "type": "boolean",
-                                    "default": false,
-                                    "oneOf": [
-                                        {
-                                            "const": true
-                                        },
-                                        {
-                                            "const": false,
-                                            "deprecated": true,
-                                            "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                                        }
-                                    ]
+                                    "default": false
                                 },
                                 "bypassed": {
                                     "description": "Represents information about targets to display when no route is matched",
@@ -3309,7 +3216,15 @@
                             "type": "string"
                         },
                         "type": {
-                            "$ref": "#/$defs/viewTypeDefinition"
+                            "description": "Represents the type of the view. Possible Values: XML, JSON, JS, HTML, Template",
+                            "type": "string",
+                            "enum": [
+                                "XML",
+                                "JSON",
+                                "JS",
+                                "HTML",
+                                "Template"
+                            ]
                         },
                         "id": {
                             "description": "Represents the id of the view",
@@ -3336,17 +3251,7 @@
                                 "async": {
                                     "description": "Indicates whether the Views in routing are loaded asyncly",
                                     "type": "boolean",
-                                    "default": false,
-                                    "oneOf": [
-                                        {
-                                            "const": true
-                                        },
-                                        {
-                                            "const": false,
-                                            "deprecated": true,
-                                            "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                                        }
-                                    ]
+                                    "default": false
                                 },
                                 "propagateTitle": {
                                     "description": "Indicates whether the targets which have type 'Component' should propagate their title to this component or not",
@@ -3534,9 +3439,8 @@
             ]
         },
         "resourceRoot": {
-            "description": "Represents the resource root path relative to the application root. Used to define custom resource paths for loading modules and resources",
             "type": "string",
-            "pattern": "^((\\.\\/)?\\w+\\/?)+$"
+            "pattern": "^((\\.(?!\\.)\\/)?\\w+\\/?)+$"
         },
         "model": {
             "description": "Represents sapui5 model name",
@@ -3624,11 +3528,10 @@
             }
         },
         "resource": {
-            "description": "Represents additional resources that need to be loaded for the component",
             "type": "object",
             "properties": {
                 "js": {
-                    "description": "[Deprecated] Specifies additional JavaScript resources of the Component. Since 1.94, the usage of JavaScript resources is deprecated. Please use regular dependencies via 'sap.ui.define()' or 'sap.ui.require()' instead.",
+                    "description": "[Deprecated] Specifies additional JavaScript resources of the Component.",
                     "deprecated": true,
                     "type": "array",
                     "items": {
@@ -3706,8 +3609,7 @@
                     "type": "string",
                     "enum": [
                         "2.0",
-                        "4.0",
-                        "4.01"
+                        "4.0"
                     ]
                 },
                 "localUri": {

@@ -177,8 +177,7 @@ export type JSONSchemaForSAPUI5Namespace = {
     | "1.16.0"
     | "1.17.0"
     | "1.18.0"
-    | "1.19.0"
-    | "1.20.0";
+    | "1.19.0";
   resources?: Resource;
   /**
    * Represents the explicit usage declaration for UI5 reuse components
@@ -372,10 +371,6 @@ export type JSONSchemaForSAPUI5Namespace = {
     [k: string]: Command;
   };
   /**
-   * Represents an indicator whether a flexibility bundle was created and is within the application sources. This property is set by the building tool.
-   */
-  flexBundle?: boolean;
-  /**
    * Represents an indicator whether app variant is flex extension point enabled
    */
   flexExtensionPointEnabled?: boolean;
@@ -462,8 +457,6 @@ export type EnhanceWithSetting2 =
       };
     };
 /**
- * Represents the resource root path relative to the application root. Used to define custom resource paths for loading modules and resources
- *
  * This interface was referenced by `undefined`'s JSON-Schema definition
  * via the `patternProperty` "^[a-zA-Z0-9_\.\-]*$".
  */
@@ -581,8 +574,6 @@ export type Command = {
 export type Command1 = {
   [k: string]: unknown;
 };
-export type ViewTypeDefinition = "XML" | "JSON" | "JS" | "HTML" | "Template";
-export type ViewTypeDefinition1 = string;
 /**
  * Represents the definition of each route
  */
@@ -603,7 +594,10 @@ export type RootViewDef =
        * Represents the name of the view
        */
       viewName: string;
-      type?: ViewTypeDefinition & ViewTypeDefinition1;
+      /**
+       * Represents the type of the view. Possible Values: XML, JSON, JS, HTML, Template
+       */
+      type?: "XML" | "JSON" | "JS" | "HTML" | "Template";
       /**
        * Represents the id of the view
        */
@@ -611,7 +605,7 @@ export type RootViewDef =
       /**
        * Configure the targets for asynchronous loading
        */
-      async?: boolean & (true | false);
+      async?: boolean;
       [k: string]: unknown;
     };
 /**
@@ -726,6 +720,7 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.48.0"
     | "1.49.0"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
     | "1.52.0"
     | "1.53.0"
@@ -734,45 +729,31 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.56.0"
     | "1.57.0"
     | "1.58.0"
+    | "1.58.1"
     | "1.59.0"
     | "1.60.0"
     | "1.61.0"
+    | "1.61.1"
     | "1.62.0"
     | "1.63.0"
     | "1.64.0"
     | "1.65.0"
     | "1.66.0"
+    | "1.67.0"
     | "1.67.2"
     | "1.68.0"
+    | "1.68.1"
+    | "1.68.2"
     | "1.69.0"
+    | "1.70.0"
     | "1.70.1"
     | "1.71.0"
     | "1.72.0"
+    | "1.72.2"
+    | "1.72.3"
+    | "1.73.0"
     | "1.73.1"
-    | "1.75.1"
-    | "1.76.0"
-    | "1.77.0"
-    | "1.78.0"
-    | "1.79.0"
-    | "1.80.0"
-    | "1.80.1"
-    | "1.81.0"
-    | "1.81.1"
-    | "1.82.0"
-    | "1.83.0"
-    | "1.83.1"
-    | "1.84.0"
-    | "1.85.0"
-    | "1.86.0"
-    | "1.87.0"
-    | "1.88.0"
-    | "1.89.0"
-    | "1.90.0"
-    | "1.91.0"
-    | "1.91.1"
-    | "1.91.2"
-    | "1.91.4"
-    | "1.92.0";
+    | "1.74.0";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
    */
@@ -808,7 +789,6 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
   "sap.artifact"?: JSONSchemaForSAPARTIFACTNamespace;
   "sap.bpa.task"?: JSONSchemaForSapBpaTaskNamespace;
   "sap.cards.ap"?: JSONSchemaForSapCardsApNamespace;
-  "sap.fe.mobile"?: JSONSchemaForSAPFEMOBILENamespace;
 }
 /**
  * Represents general application attributes
@@ -838,8 +818,7 @@ export interface JSONSchemaForSAPAPPNamespace {
     | "1.18.0"
     | "1.19.0"
     | "1.20.0"
-    | "1.21.0"
-    | "1.21.1";
+    | "1.21.0";
   /**
    * Represents the template from which the app was generated
    */
@@ -1048,7 +1027,7 @@ export interface Setting {
   /**
    * Represents version of OData: 2.0 is default
    */
-  odataVersion?: "2.0" | "4.0" | "4.01";
+  odataVersion?: "2.0" | "4.0";
   /**
    * Represents path to local meta data document or annotation uri
    */
@@ -1103,7 +1082,7 @@ export interface Setting1 {
   /**
    * Represents version of OData: 2.0 is default
    */
-  odataVersion?: "2.0" | "4.0" | "4.01";
+  odataVersion?: "2.0" | "4.0";
   /**
    * Represents path to local meta data document or annotation uri
    */
@@ -1423,7 +1402,7 @@ export interface DeviceType1 {
  */
 export interface Resource {
   /**
-   * [Deprecated] Specifies additional JavaScript resources of the Component. Since 1.94, the usage of JavaScript resources is deprecated. Please use regular dependencies via 'sap.ui.define()' or 'sap.ui.require()' instead.
+   * [Deprecated] Specifies additional JavaScript resources of the Component.
    */
   js?: {
     uri: string;
@@ -1536,9 +1515,6 @@ export interface Model {
   preload?: boolean;
   settings?: Ui5Setting;
 }
-/**
- * Represents UI5-specific settings and configuration options that can be applied to models.
- */
 export interface Ui5Setting {
   /**
    * Represents default binding mode and must be a string value from sap.ui.model.BindingMode. Possible values: Default, OneTime, OneWay, TwoWay
@@ -1608,7 +1584,7 @@ export interface RoutingFlexEnabled {
     /**
      * Indicates whether the Views in routing are loaded asyncly
      */
-    async?: boolean & (true | false);
+    async?: boolean;
     /**
      * Represents information about targets to display when no route is matched
      */
@@ -1724,7 +1700,7 @@ export interface Target {
   /**
    * Represents the type of view that is going to be created
    */
-  viewType?: ViewTypeDefinition & ViewTypeDefinition1;
+  viewType?: "XML" | "JSON" | "JS" | "HTML" | "Template";
   /**
    * Represents the id of the view that contains the control specified by the 'controlId'
    */
@@ -1757,24 +1733,21 @@ export interface Target {
   };
   [k: string]: unknown;
 }
-/**
- * Represents legacy target configuration properties without required properties for more flexible backward compatibility scenarios
- */
 export interface LegacyTargetAdditionWithoutRequiredProp {
   /**
-   * [Deprecated] Represents the name of a view that will be created. Please use 'name' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewPath', 'viewLevel' as well.
+   * [Deprecated] Represents the name of a view that will be created
    */
   viewName?: string;
   /**
-   * [Deprecated] Represents the id of the created view. Please use 'id' property instead together with the 'type' property set to 'View'. The same applies to 'viewName', 'viewPath', 'viewLevel' as well.
+   * [Deprecated] Represents the id of the created view
    */
   viewId?: string;
   /**
-   * [Deprecated] Represents a prefix that is prepended in front of the viewName. Please use 'path' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewLevel' as well.
+   * [Deprecated] Represents a prefix that is prepended in front of the viewName
    */
   viewPath?: string;
   /**
-   * [Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view. Please use 'level' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewPath' as well.
+   * [Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view
    */
   viewLevel?: number;
   [k: string]: unknown;
@@ -1838,7 +1811,10 @@ export interface RootViewDefFlexEnabled {
    * Represents the name of the view
    */
   viewName: string;
-  type?: ViewTypeDefinition & ViewTypeDefinition1;
+  /**
+   * Represents the type of the view. Possible Values: XML, JSON, JS, HTML, Template
+   */
+  type?: "XML" | "JSON" | "JS" | "HTML" | "Template";
   /**
    * Represents the id of the view
    */
@@ -1846,7 +1822,7 @@ export interface RootViewDefFlexEnabled {
   /**
    * Configure the targets for asynchronous loading
    */
-  async?: boolean & (true | false);
+  async?: boolean;
   [k: string]: unknown;
 }
 /**
@@ -1864,7 +1840,7 @@ export interface Routing {
     /**
      * Indicates whether the Views in routing are loaded asyncly
      */
-    async?: boolean & (true | false);
+    async?: boolean;
     /**
      * Indicates whether the targets which have type 'Component' should propagate their title to this component or not
      */
@@ -1901,31 +1877,25 @@ export interface Routing {
   };
   [k: string]: unknown;
 }
-/**
- * Represents legacy target configuration properties for backward compatibility with older routing implementations
- */
 export interface LegacyTargetAddition {
   /**
-   * [Deprecated] Represents the name of a view that will be created. Please use 'name' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewPath', 'viewLevel' as well.
+   * [Deprecated] Represents the name of a view that will be created
    */
   viewName: string;
   /**
-   * [Deprecated] Represents the id of the created view. Please use 'id' property instead together with the 'type' property set to 'View'. The same applies to 'viewName', 'viewPath', 'viewLevel' as well.
+   * [Deprecated] Represents the id of the created view
    */
   viewId?: string;
   /**
-   * [Deprecated] Represents a prefix that is prepended in front of the viewName. Please use 'path' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewLevel' as well.
+   * [Deprecated] Represents a prefix that is prepended in front of the viewName
    */
   viewPath?: string;
   /**
-   * [Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view. Please use 'level' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewPath' as well.
+   * [Deprecated] Represents the level of the current view, which is used to define the transition direction when navigating to this view
    */
   viewLevel?: number;
   [k: string]: unknown;
 }
-/**
- * Represents the target configuration properties for modern routing implementations with view or component targets
- */
 export interface ActualTargetAdditionStandard {
   /**
    * Represents the name of a view or component that will be created
@@ -1940,7 +1910,7 @@ export interface ActualTargetAdditionStandard {
    */
   path?: string;
   /**
-   * Represents the type of the target: View or Component
+   * Represents the type of the type View or Component
    */
   type?: "View" | "Component";
   /**
@@ -1949,9 +1919,6 @@ export interface ActualTargetAdditionStandard {
   level?: number;
   [k: string]: unknown;
 }
-/**
- * Represents target configuration properties for component usage routing scenarios where targets reference reusable components
- */
 export interface ActualTargetAdditionComponentUsage {
   /**
    * Represents the componentUsage of the component that will be created
@@ -2029,10 +1996,6 @@ export interface JSONSchemaForSAPPLATFORMCFNamespace {
    * Represents attributes format version. It is managed by namespace owner
    */
   _version?: "1.1.0" | "1.2.0";
-  /**
-   * Specifies the SAPUI5 version used to load and run the application in SAP Build Work Zone. The UI5 version consists of [major, minor, patch]. You can replace the patch numeric value with an X, x, or *. For example, use 'ui5VersionNumber': '1.136.x' to get automatic updates of all patches of version 1.136.
-   */
-  ui5VersionNumber?: string;
   /**
    * Represents the authorization scope of the application
    */
@@ -2650,10 +2613,7 @@ export interface JSONSchemaForSAPOVPNamespace {
     | "1.8.0"
     | "1.9.0"
     | "1.10.0"
-    | "1.11.0"
-    | "1.12.0"
-    | "1.13.0"
-    | "1.14.0";
+    | "1.11.0";
   /**
    * Represents the name of global filter OData model, which  contains entities definition that are relevant for global filters
    */
@@ -2689,7 +2649,7 @@ export interface JSONSchemaForSAPOVPNamespace {
   /**
    * Represents the layout of the card container
    */
-  containerLayout?: ("resizable" | "fixed") & string;
+  containerLayout?: "fixed" | "resizable";
   /**
    * Represents a switch to Enable or disable Relative or Normal date formating in ovp application
    */
@@ -2758,72 +2718,6 @@ export interface JSONSchemaForSAPOVPNamespace {
       [k: string]: unknown;
     };
     [k: string]: unknown;
-  };
-  /**
-   * Specifies the configuration of filter fields, mapped by annotation path. Supported in OData V4 only.
-   */
-  controlConfiguration?: {
-    /**
-     * Defines the configuration for a specific annotation path
-     *
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^@[a-zA-Z0-9_\.\-\/]*$".
-     */
-    [k: string]: {
-      /**
-       * Defines the configuration for filter fields
-       */
-      filterFields?: {
-        /**
-         * Defines the configuration for a specific filter field
-         *
-         * This interface was referenced by `undefined`'s JSON-Schema definition
-         * via the `patternProperty` "^[a-zA-Z0-9_\.\-]*$".
-         */
-        [k: string]: {
-          /**
-           * Defines the settings for a specific filter field
-           */
-          settings?: {
-            /**
-             * Defines the default values for the filter field
-             */
-            defaultValues?: {
-              /**
-               * Specifies the default semantic date operator
-               */
-              operator?: string;
-              /**
-               * Specifies additional values for the operator
-               */
-              values?: unknown[];
-              [k: string]: unknown;
-            }[];
-            /**
-             * Defines how operators are configured for the filter field
-             */
-            operatorConfiguration?: {
-              /**
-               * Specifies the key information
-               */
-              path?: string;
-              /**
-               * Specifies one or more operator values, separated by commas
-               */
-              equals?: string;
-              /**
-               * Flag to exclude or include matched operators
-               */
-              exclude?: boolean;
-              [k: string]: unknown;
-            }[];
-            [k: string]: unknown;
-          };
-          [k: string]: unknown;
-        };
-      };
-      [k: string]: unknown;
-    };
   };
   /**
    * Represents the object to define data loading behaviour for an overview page application
@@ -2932,10 +2826,6 @@ export interface CardSetting {
    */
   subTitle?: string;
   /**
-   * [Deprecated] Represents the flag to enable/disable time axis for analytical timeseries cards
-   */
-  showTimeAxis?: (true | false) & boolean;
-  /**
    * Represents things like people, number of items
    */
   valueSelectionInfo?: string;
@@ -3009,10 +2899,6 @@ export interface CardSetting {
    * Represents the flag to enable/disable individual card's functionality to add them to insight
    */
   enableAddToInsights?: boolean;
-  /**
-   * Represents the flag to enable/disable text wrapping for list and table cards
-   */
-  enableTextWrapping?: boolean;
   /**
    * Represents the flag to show/hide individual card's functionality to refresh the card
    */
@@ -3589,10 +3475,6 @@ export interface JSONSchemaForSAPCLOUDNamespace {
    * Specify if the UI can be accessed from a different space than origin development space
    */
   public?: boolean;
-  /**
-   * Provides the background image for the custom visualization. The URL of the image must be relative to the location of the component.js file
-   */
-  backgroundImageRelativeToComponent?: string;
 }
 /**
  * Represents general package attributes. Experimental, will be detailed in the future
@@ -3878,19 +3760,5 @@ export interface ManifestSettings {
    * Represents a switch to hide actions from the shared card
    */
   hideActions?: boolean;
-  [k: string]: unknown;
-}
-/**
- * Represents specific attributes for Fiori Elements Mobile
- */
-export interface JSONSchemaForSAPFEMOBILENamespace {
-  /**
-   * Represents attributes format version. It is managed by namespace owner
-   */
-  _version?: "1.0.0";
-  /**
-   * Enables Fiori Elements mobile phone optimizations for the application.
-   */
-  enableMobileExperience?: boolean;
   [k: string]: unknown;
 }
