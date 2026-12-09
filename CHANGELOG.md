@@ -147,28 +147,28 @@ This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html
 - sap.flp: new property "vizOptions" has been added to provide more options for tile sizes. Only needed for declaration of custom Fiori launchpad tiles.
 - sap.ui5/flexBundle: new property explicitly flagging if a flexibility-bundle.json is part of the built application.
 
+<a name="v2.0.0"></a>
+## [v2.0.0] - 2025-04-30  (UI5 1.136)
+
 ### Removed
-- sap.ui5/resource:
-	- `js` property: removed
+- sap.ui5/resources:
+	- `js` property: removed. Only `css` is a valid resource.
 - sap.ui5/rootView:
 	- `async` property: removed
 	- `type` property: Removed "HTML", "JS", "Template", "JSON" from possible values
 - sap.ui5/routing:
 	- config: async property removed
-	- targets: Removed legacy options, e.g., viewName, viewId, viewPath
+	- targets: Removed legacy options, e.g., viewName, viewId, viewPath. Use options without the "view" prefix instead.
 - sap.ovp: Removed Deprecated property globalFilterEntityType, globalFilterEntitySet should be used instead.
 - sap.ovp/cards: Removed deprecated property sequencePos.
-- sap.ovp/cards/settings: Corrected location for "tabs" property configuration.
 - sap.card: Remove all properties which are marked as deprecated. Some of the properties will continue to work in the runtime, but should not be used anymore.
 - sap.card: Remove option for "service" in "data" and "actions" section which was never published
 - sap.flp/origin: has been removed, as it is not used anymore
 - sap.flp/tileSize: has been removed in favor of sap.flp/vizOptions/displayFormats
-- sap.flp/type: is optional, defaults to "application"
 
-<a name="v2.0.0"></a>
-## [v2.0.0] - 2025-04-30  (UI5 1.136)
-- sap.ui5/resources: Deprecated "js" property. Only "css" is a valid resource.
-- sap.ui5/routing/targets: Deprecated options that are prefixed with "view", e.g., "viewName". Use options without "view"-prefix instead.
+### Changed
+- sap.ovp/cards/settings: Corrected location for "tabs" property configuration.
+- sap.flp/type: is optional, defaults to "application"
 
 ### Added
 - sap.card/header: Added new section "infoSection".
