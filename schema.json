@@ -68,6 +68,7 @@
                 "1.48.0",
                 "1.49.0",
                 "1.50.0",
+                "1.50.1",
                 "1.51.0",
                 "1.52.0",
                 "1.53.0",
@@ -76,21 +77,32 @@
                 "1.56.0",
                 "1.57.0",
                 "1.58.0",
+                "1.58.1",
                 "1.59.0",
                 "1.60.0",
                 "1.61.0",
+                "1.61.1",
                 "1.62.0",
                 "1.63.0",
                 "1.64.0",
                 "1.65.0",
                 "1.66.0",
+                "1.67.0",
                 "1.67.2",
                 "1.68.0",
+                "1.68.1",
+                "1.68.2",
                 "1.69.0",
+                "1.70.0",
                 "1.70.1",
                 "1.71.0",
                 "1.72.0",
+                "1.72.2",
+                "1.72.3",
+                "1.73.0",
                 "1.73.1",
+                "1.74.0",
+                "1.75.0",
                 "1.75.1",
                 "1.76.0",
                 "1.77.0",
@@ -113,8 +125,25 @@
                 "1.91.0",
                 "1.91.1",
                 "1.91.2",
+                "1.91.3",
                 "1.91.4",
-                "1.92.0"
+                "2.0.0",
+                "2.1.0",
+                "2.1.1",
+                "2.2.0",
+                "2.3.0",
+                "2.3.1",
+                "2.4.0",
+                "2.5.0",
+                "2.6.0",
+                "2.7.0",
+                "2.8.0",
+                "2.9.0",
+                "2.10.0",
+                "2.11.0",
+                "2.12.0",
+                "2.13.0",
+                "2.13.1"
             ]
         },
         "start_url": {
@@ -133,34 +162,6 @@
                 "applicationVersion"
             ],
             "properties": {
-                "_version": {
-                    "description": "Application attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0",
-                        "1.5.0",
-                        "1.6.0",
-                        "1.7.0",
-                        "1.8.0",
-                        "1.9.0",
-                        "1.10.0",
-                        "1.11.0",
-                        "1.12.0",
-                        "1.13.0",
-                        "1.14.0",
-                        "1.15.0",
-                        "1.16.0",
-                        "1.17.0",
-                        "1.18.0",
-                        "1.19.0",
-                        "1.20.0",
-                        "1.21.0",
-                        "1.21.1"
-                    ]
-                },
                 "sourceTemplate": {
                     "description": "Represents the template from which the app was generated",
                     "type": "object",
@@ -496,17 +497,6 @@
                 "deviceTypes"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents UI attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0",
-                        "1.5.0"
-                    ]
-                },
                 "technology": {
                     "description": "Represents UI technology. The possible values are UI5 (default), WDA, NWBC, GUI, URL and WCF",
                     "type": "string",
@@ -591,34 +581,8 @@
                         "contentDensities"
                     ],
                     "properties": {
-                        "_version": {
-                            "description": " Represents SAPUI5 attributes format version. It is managed by namespace owner",
-                            "type": "string",
-                            "enum": [
-                                "1.1.0",
-                                "1.2.0",
-                                "1.3.0",
-                                "1.4.0",
-                                "1.5.0",
-                                "1.6.0",
-                                "1.7.0",
-                                "1.8.0",
-                                "1.9.0",
-                                "1.10.0",
-                                "1.11.0",
-                                "1.12.0",
-                                "1.13.0",
-                                "1.14.0",
-                                "1.15.0",
-                                "1.16.0",
-                                "1.17.0",
-                                "1.18.0",
-                                "1.19.0",
-                                "1.20.0"
-                            ]
-                        },
                         "resources": {
-                            "description": "Represents paths to JavaScript/CSS resources that your app needs (app internal), formerly called '.includes'",
+                            "description": "Represents paths to CSS resources that your app needs (app internal).",
                             "$ref": "#/$defs/resource"
                         },
                         "componentUsages": {
@@ -992,14 +956,6 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
                 "uri": {
                     "description": "Represents the uri of the app in the ABAP system",
                     "type": "string"
@@ -1016,15 +972,6 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0"
-                    ]
-                },
                 "uri": {
                     "description": "Represents the uri of the app in the HANA Cloud Platform",
                     "type": "string"
@@ -1106,13 +1053,6 @@
             "type": "object",
             "additionalProperties": true,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0"
-                    ]
-                },
                 "compatible": {
                     "description": "Represents the compatibility of this app with the Mobile Cards platform.",
                     "type": "boolean"
@@ -1129,15 +1069,6 @@
             ],
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0"
-                    ]
-                },
                 "registrationIds": {
                     "description": "Represents array of registration ids, i.e. for Fiori apps fiori id(s)",
                     "type": "array",
@@ -1178,17 +1109,6 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0",
-                        "1.5.0",
-                        "1.6.0"
-                    ]
-                },
                 "settings": {
                     "description": "Represents global settings for the application controller",
                     "$ref": "#/$defs/setting_def"
@@ -1226,35 +1146,16 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0"
-                    ]
-                },
-                "tileSize": {
-                    "description": "Represents size of the tile. Deprecated, use 'vizOptions' instead.",
-                    "type": "string",
-                    "enum": [
-                        "1x1",
-                        "1x2"
-                    ],
-                    "deprecated": true
-                },
                 "vizOptions": {
                     "description": "Options a visualization (launchpad tile) is offering with regards to rendering, for example",
                     "type": "object",
                     "properties": {
                         "displayFormats": {
-                            "description": "Defines what display formats a visualization type can render itself in. The value 'default' is deprecated - please use 'standard' instead!",
+                            "description": "Defines what display formats a visualization type can render itself in",
                             "type": "object",
                             "properties": {
                                 "supported": {
-                                    "description": "Lists all display formats the visualization type is capable of rendering itself in. The order of items may be used as preference definition (most important first). The value 'default' is deprecated - please use 'standard' instead!",
+                                    "description": "Lists all display formats the visualization type is capable of rendering itself in. The order of items may be used as preference definition (most important first).",
                                     "type": "array",
                                     "default": [
                                         "standard"
@@ -1290,22 +1191,6 @@
                             "type": "object"
                         }
                     }
-                },
-                "origin": {
-                    "description": "Represents the original tile and target mapping which resulted in this app. Deprecated.",
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                        "tileId": {
-                            "description": "Represents the original tile which resulted in this app",
-                            "type": "string"
-                        },
-                        "targetMappingId": {
-                            "description": "Represents the original target mapping which resulted in this app",
-                            "type": "string"
-                        }
-                    },
-                    "deprecated": true
                 }
             }
         },
@@ -1317,39 +1202,14 @@
                 "cards"
             ],
             "dependentRequired": {
-                "globalFilterEntityType": [
+                "globalFilterEntitySet": [
                     "globalFilterModel"
                 ]
             },
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0",
-                        "1.5.0",
-                        "1.6.0",
-                        "1.7.0",
-                        "1.8.0",
-                        "1.9.0",
-                        "1.10.0",
-                        "1.11.0",
-                        "1.12.0",
-                        "1.13.0",
-                        "1.14.0"
-                    ]
-                },
                 "globalFilterModel": {
                     "description": "Represents the name of global filter OData model, which  contains entities definition that are relevant for global filters",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@]*$"
-                },
-                "globalFilterEntityType": {
-                    "description": "Represents the entity to use as global filter in the smart filter bar control",
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9_\\.\\-\\|@]*$"
                 },
@@ -1600,17 +1460,6 @@
                 "cardType"
             ],
             "properties": {
-                "_version": {
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0",
-                        "1.5.0"
-                    ]
-                },
                 "parentAppId": {
                     "type": "string",
                     "description": "Represents mandatory unique app identifier of the app containing self manifest."
@@ -1723,109 +1572,10 @@
             "title": "JSON schema for SAP Insights Namespace",
             "type": "object"
         },
-        "sap.wda": {
-            "title": "JSON schema for SAP.WDA Namespace",
-            "description": "Represents WDA specific attributes",
-            "type": "object",
-            "required": [
-                "applicationId"
-            ],
-            "additionalProperties": false,
-            "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
-                "applicationId": {
-                    "description": "Represents ID of an application",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9\\/_]{1,30}$"
-                },
-                "configId": {
-                    "description": "Represents ID of an application configuration",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9\\/\\_]{1,32}$"
-                },
-                "flavorId": {
-                    "description": "Represents SAP Screen Personas Flavor ID",
-                    "type": "string",
-                    "pattern": "^[A-F0-9]{1,32}$"
-                },
-                "compatibilityMode": {
-                    "description": "Indicates that WebDynpro Application requires Compatibility Mode, while uses legacy shell services. Possible values are true or false (default)",
-                    "type": "boolean",
-                    "default": false
-                }
-            }
-        },
-        "sap.apf": {
-            "title": "JSON schema for SAP.APF Namespace",
-            "description": "Represents APF specific attributes",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
-                "activateFilterReduction": {
-                    "description": "Represents a switch to activate filter reduction so that filters in OData requests can be represented as ABAP select options",
-                    "type": "boolean",
-                    "default": false
-                },
-                "activateLrep": {
-                    "description": "Represents a switch to activate LREP as the persistence for configurations and texts",
-                    "type": "boolean",
-                    "default": false
-                },
-                "useHeadRequestForXsrfToken": {
-                    "description": "Represents a switch to use HEAD-Requests instead of GET-Requests when fetching the XSRF-Security-Token",
-                    "type": "boolean",
-                    "default": false
-                }
-            }
-        },
         "sap.cloud.portal": {
             "title": "JSON schema for SAP.CLOUD.PORTAL Namespace",
             "description": "Represents Cloud Portal specific attributes",
             "type": "object"
-        },
-        "sap.gui": {
-            "title": "JSON schema for SAP.GUI Namespace",
-            "description": "Represents GUI specific attributes",
-            "type": "object",
-            "required": [
-                "transaction"
-            ],
-            "additionalProperties": false,
-            "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
-                "transaction": {
-                    "description": "Represents transaction of an application",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9\\/_]{1,20}$"
-                },
-                "flavorId": {
-                    "description": "Represents SAP Screen Personas Flavor ID",
-                    "type": "string",
-                    "pattern": "^[A-F0-9]{1,32}$"
-                }
-            }
         },
         "sap.integration": {
             "title": "JSON schema for SAP.INTEGRATION Namespace",
@@ -1836,13 +1586,6 @@
                 "parameters"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0"
-                    ]
-                },
                 "urlTemplateId": {
                     "description": "Reference to the desired URL Template",
                     "type": "string",
@@ -1875,29 +1618,6 @@
                 }
             }
         },
-        "sap.wcf": {
-            "title": "JSON schema for SAP.WCF Namespace",
-            "description": "Represents WCF Application specific attributes",
-            "type": "object",
-            "required": [
-                "wcf-target-id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0"
-                    ]
-                },
-                "wcf-target-id": {
-                    "description": "Represents the target technical id for a WCF Application",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9\\/_]{1,10}$"
-                }
-            }
-        },
         "sap.ui.smartbusiness.app": {
             "title": "JSON schema for SAP.UI.SMARTBUSINESS.APP Namespace",
             "description": "Represents specific attributes for Smart Business  ",
@@ -1911,13 +1631,6 @@
                 "definingRequests"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0"
-                    ]
-                },
                 "definingRequests": {
                     "description": "Represents mobile specific attributes",
                     "type": "object",
@@ -1936,14 +1649,6 @@
             "type": "object",
             "additionalProperties": true,
             "properties": {
-                "_version": {
-                    "description": "Represents SAP.COPILOT attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0"
-                    ]
-                },
                 "contextAnalysis": {
                     "description": "Settings for the context analysis features of SAP CoPilot",
                     "type": "object",
@@ -1962,48 +1667,8 @@
                             }
                         }
                     }
-                },
-                "digitalAssistant": {
-                    "description": "Settings for the Digital Assistant features of SAP CoPilot",
-                    "type": "object",
-                    "additionalProperties": true,
-                    "properties": {
-                        "intentDefinition": {
-                            "description": "A list of Intent",
-                            "type": "object",
-                            "additionalProperties": false,
-                            "patternProperties": {
-                                "^[a-zA-Z0-9_\\.\\-]*$": {
-                                    "type": "object",
-                                    "additionalProperties": true,
-                                    "properties": {
-                                        "uri": {
-                                            "description": "Represents the uri of the intent",
-                                            "type": "string"
-                                        },
-                                        "dataSources": {
-                                            "description": "A list of the sap.app.dataSources used by the intent",
-                                            "type": "array",
-                                            "items": {
-                                                "type": "string"
-                                            }
-                                        },
-                                        "i18n": {
-                                            "description": "Represents the uri of the translation file",
-                                            "type": "string"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
                 }
             }
-        },
-        "sap.map": {
-            "title": "JSON schema for SAP.MAP Namespace",
-            "description": "Represents specific attributes for SAP.MAP  ",
-            "type": "object"
         },
         "sap.url": {
             "title": "JSON schema for SAP.URL Namespace",
@@ -2014,13 +1679,6 @@
                 "uri"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0"
-                    ]
-                },
                 "uri": {
                     "description": "Represents URI of an application",
                     "type": "string"
@@ -2036,13 +1694,6 @@
                 "appName"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0"
-                    ]
-                },
                 "uri": {
                     "description": "Represents the uri inside the SFSF app",
                     "type": "string"
@@ -2063,15 +1714,6 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
                 "service": {
                     "description": "Unique Business Service Identifier",
                     "type": "string",
@@ -2098,82 +1740,6 @@
                 "header"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents SAP.CARD attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.1.0",
-                        "1.2.0",
-                        "1.3.0",
-                        "1.4.0",
-                        "1.5.0",
-                        "1.6.0",
-                        "1.7.0",
-                        "1.8.0",
-                        "1.9.0",
-                        "1.10.0",
-                        "1.11.0",
-                        "1.13.0",
-                        "1.14.0",
-                        "1.15.0",
-                        "1.16.0",
-                        "1.17.0",
-                        "1.18.0",
-                        "1.19.0",
-                        "1.20.0",
-                        "1.21.0",
-                        "1.22.0",
-                        "1.23.0",
-                        "1.24.0",
-                        "1.25.0",
-                        "1.26.0",
-                        "1.27.0",
-                        "1.28.0",
-                        "1.29.0",
-                        "1.30.0",
-                        "1.31.0",
-                        "1.32.0",
-                        "1.33.0",
-                        "1.34.0",
-                        "1.35.0",
-                        "1.36.0",
-                        "1.37.0",
-                        "1.38.0",
-                        "1.39.0",
-                        "1.40.0",
-                        "1.41.0",
-                        "1.42.0",
-                        "1.43.0",
-                        "1.44.0",
-                        "1.45.0",
-                        "1.46.0",
-                        "1.47.0",
-                        "1.48.0",
-                        "1.49.0",
-                        "1.50.0",
-                        "1.51.0",
-                        "1.52.0",
-                        "1.53.0",
-                        "1.54.0",
-                        "1.55.0",
-                        "1.56.0",
-                        "1.57.0",
-                        "1.58.0",
-                        "1.59.0",
-                        "1.60.0",
-                        "1.61.0",
-                        "1.62.0",
-                        "1.63.0",
-                        "1.64.0",
-                        "1.65.0",
-                        "1.66.0"
-                    ]
-                },
-                "designtime": {
-                    "description": "[Deprecated] The path to the design time folder with assets files",
-                    "type": "string",
-                    "deprecated": true
-                },
                 "configuration": {
                     "description": "General configuration of the card. Allows to define parameters, destinations, filters and more",
                     "type": "object",
@@ -2587,7 +2153,44 @@
                         }
                     }
                 }
-            ]
+            ],
+            "$defs": {
+                "ContentType.Analytical.DataLabel": {
+                    "description": "Represents value attributes in the plot area",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "visible": {
+                            "description": "Visibility of the data labels",
+                            "$ref": "#/$defs/visibility"
+                        },
+                        "showTotal": {
+                            "description": "Visibility of data label for total value in some charts",
+                            "$ref": "#/$defs/visibility"
+                        }
+                    }
+                },
+                "ContentType.Analytical.AxisText": {
+                    "description": "Represents descriptive text of the axis",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "visible": {
+                            "description": "Represents the visibility state of the descriptive axis text",
+                            "$ref": "#/$defs/visibility"
+                        }
+                    }
+                },
+                "target": {
+                    "description": "Specifies where to open an URL",
+                    "type": "string",
+                    "enum": [
+                        "_blank",
+                        "_self"
+                    ],
+                    "default": "_blank"
+                }
+            }
         },
         "sap.package": {
             "title": "JSON schema for SAP.PACKAGE Namespace",
@@ -2603,15 +2206,6 @@
                 "support"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents SAP.PACKAGE attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
                 "id": {
                     "description": "Represents mandatory unique package identifier",
                     "$ref": "#/$defs/iddef"
@@ -2789,15 +2383,6 @@
                 "artifactVersion"
             ],
             "properties": {
-                "_version": {
-                    "description": "Represents SAP.ARTIFACT attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0",
-                        "1.2.0"
-                    ]
-                },
                 "id": {
                     "description": "Represents mandatory unique artifact identifier",
                     "$ref": "#/$defs/iddef"
@@ -2905,19 +2490,10 @@
             "type": "object",
             "required": [
                 "outcomes",
-                "category",
-                "_version"
+                "category"
             ],
             "additionalProperties": false,
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0"
-                    ]
-                },
                 "inputs": {
                     "description": "Represents the inputs of the task ui",
                     "$ref": "http://json-schema.org/draft-07/schema"
@@ -2995,14 +2571,6 @@
             "description": "Represents generated cards saved to the application repository",
             "type": "object",
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version.",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0",
-                        "1.1.0"
-                    ]
-                },
                 "embeds": {
                     "type": "object",
                     "description": "Represents an object with reference to the generated cards",
@@ -3019,13 +2587,6 @@
             "description": "Represents specific attributes for Fiori Elements Mobile",
             "type": "object",
             "properties": {
-                "_version": {
-                    "description": "Represents attributes format version. It is managed by namespace owner",
-                    "type": "string",
-                    "enum": [
-                        "1.0.0"
-                    ]
-                },
                 "enableMobileExperience": {
                     "description": "Enables Fiori Elements mobile phone optimizations for the application.",
                     "type": "boolean",
@@ -3094,12 +2655,12 @@
         "semanticversion": {
             "description": "The version number of the schema in major.minor.patch format.",
             "type": "string",
-            "pattern": "^[0-9]{1,}\\.[0-9]{1,}\\.[0-9]{1,}$"
+            "pattern": "^[0-9]{1,}.[0-9]{1,}.[0-9]{1,}$"
         },
         "iddef": {
             "type": "string",
             "maxLength": 70,
-            "pattern": "^[A-Za-z]{2,}\\.[A-Za-z]{2,}$"
+            "pattern": "^[A-Za-z]{2,}.[A-Za-z]{2,}"
         },
         "contentitem": {
             "description": "Represents an item of the content list defining the sub manifest and baseurl",
@@ -3181,172 +2742,6 @@
                 }
             }
         },
-        "MicroChart.Column.Columns.Binding": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "path",
-                "template"
-            ],
-            "properties": {
-                "path": {
-                    "description": "The binding path to the columns data",
-                    "type": "string"
-                },
-                "template": {
-                    "description": "The template used for each column",
-                    "$ref": "#/$defs/MicroChart.Column.Column"
-                }
-            }
-        },
-        "MicroChart.Column.Column": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "color": {
-                    "description": "The color of the column",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "label": {
-                    "description": "The label of the column",
-                    "type": "string"
-                },
-                "displayValue": {
-                    "description": "The value, which will be displayed as a text for the column",
-                    "type": "string"
-                },
-                "value": {
-                    "description": "The actual value of the column",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
-        "MicroChart.Line.Lines.Binding": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "path",
-                "template"
-            ],
-            "properties": {
-                "path": {
-                    "description": "The binding path to the lines data",
-                    "type": "string"
-                },
-                "template": {
-                    "description": "The template used for each line",
-                    "$ref": "#/$defs/MicroChart.Line.Line"
-                }
-            }
-        },
-        "MicroChart.Line.Line": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "color": {
-                    "description": "The color of the line",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "showPoints": {
-                    "description": "Defines whether the points of the line are shown",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "lineType": {
-                    "description": "The type of the line (for example 'Solid' or 'Dotted')",
-                    "type": "string"
-                },
-                "points": {
-                    "description": "The points of the line. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Line.Point"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Line.Points.Binding"
-                        }
-                    ]
-                }
-            }
-        },
-        "MicroChart.Line.Points.Binding": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "path",
-                "template"
-            ],
-            "properties": {
-                "path": {
-                    "description": "The binding path to the points data",
-                    "type": "string"
-                },
-                "template": {
-                    "description": "The template used for each point",
-                    "$ref": "#/$defs/MicroChart.Line.Point"
-                }
-            }
-        },
-        "MicroChart.Line.Point": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "x": {
-                    "description": "The value on the X axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "y": {
-                    "description": "The value on the Y axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
         "MicroChart.StackedBar.Bar": {
             "type": "object",
             "additionalProperties": false,
@@ -3413,403 +2808,6 @@
                 }
             }
         },
-        "MicroChart.Radial": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "Radial"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "color": {
-                    "description": "The color of the completed part of the chart",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "total": {
-                    "description": "The total value of the chart. Used together with 'fraction' to calculate the percentage",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "fraction": {
-                    "description": "The fraction value. Used together with 'total' to calculate the percentage",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "percentage": {
-                    "description": "The percentage shown by the chart. Alternative to providing 'total' and 'fraction'",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "showPercentageSymbol": {
-                    "description": "Defines whether the percentage symbol is shown",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "MicroChart.HarveyBall": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "HarveyBall"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "color": {
-                    "description": "The color of the fraction slice",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "total": {
-                    "description": "The total value of the chart",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "totalScale": {
-                    "description": "The scaling suffix appended to the total value",
-                    "type": "string"
-                },
-                "showTotal": {
-                    "description": "Defines whether the total value is shown",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "fraction": {
-                    "description": "The fraction value shown as a colored slice",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "fractionScale": {
-                    "description": "The scaling suffix appended to the fraction value",
-                    "type": "string"
-                },
-                "fractionLabel": {
-                    "description": "The label displayed for the fraction. Overrides the default label",
-                    "type": "string"
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "MicroChart.Column": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "Column"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "leftTopLabel": {
-                    "description": "The top label on the left side of the chart",
-                    "type": "string"
-                },
-                "leftBottomLabel": {
-                    "description": "The bottom label on the left side of the chart",
-                    "type": "string"
-                },
-                "rightTopLabel": {
-                    "description": "The top label on the right side of the chart",
-                    "type": "string"
-                },
-                "rightBottomLabel": {
-                    "description": "The bottom label on the right side of the chart",
-                    "type": "string"
-                },
-                "columns": {
-                    "description": "The columns of the chart. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Column.Column"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Column.Columns.Binding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "MicroChart.Line": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "type"
-            ],
-            "properties": {
-                "type": {
-                    "description": "Represents the type of the MicroChart",
-                    "type": "string",
-                    "const": "Line"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "color": {
-                    "description": "The color of the line. Used as a fallback when the line does not define its own color",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/Enums.ValueColor"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "maxXValue": {
-                    "description": "The maximum value of the X axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "minXValue": {
-                    "description": "The minimum value of the X axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "maxYValue": {
-                    "description": "The maximum value of the Y axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "minYValue": {
-                    "description": "The minimum value of the Y axis",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "threshold": {
-                    "description": "The threshold value, displayed as a horizontal line",
-                    "oneOf": [
-                        {
-                            "type": "number"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "showThresholdLine": {
-                    "description": "Defines whether the threshold line is displayed. Only visible with size 'S'",
-                    "oneOf": [
-                        {
-                            "type": "boolean"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "leftTopLabel": {
-                    "description": "The top label on the left side of the chart",
-                    "type": "string"
-                },
-                "leftBottomLabel": {
-                    "description": "The bottom label on the left side of the chart",
-                    "type": "string"
-                },
-                "rightTopLabel": {
-                    "description": "The top label on the right side of the chart",
-                    "type": "string"
-                },
-                "rightBottomLabel": {
-                    "description": "The bottom label on the right side of the chart",
-                    "type": "string"
-                },
-                "points": {
-                    "description": "The points of the chart. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Line.Point"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Line.Points.Binding"
-                        }
-                    ]
-                },
-                "lines": {
-                    "description": "The lines of the chart. Can be a static array or a binding info with 'path' and 'template'",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/$defs/MicroChart.Line.Line"
-                            }
-                        },
-                        {
-                            "$ref": "#/$defs/MicroChart.Line.Lines.Binding"
-                        }
-                    ]
-                },
-                "visible": {
-                    "description": "Represents the visibility of the chart",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
         "MicroChart.StackedBar": {
             "type": "object",
             "additionalProperties": false,
@@ -3873,21 +2871,6 @@
                     "description": "Represents the type of the MicroChart",
                     "type": "string",
                     "const": "Bullet"
-                },
-                "size": {
-                    "description": "The size of the chart. Only 'S' and 'Responsive' are supported",
-                    "oneOf": [
-                        {
-                            "type": "string",
-                            "enum": [
-                                "S",
-                                "Responsive"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
                 },
                 "value": {
                     "description": "The actual value shown as a colored horizontal bar",
@@ -3963,6 +2946,25 @@
                 "visible": {
                     "description": "Represents the visibility of the chart",
                     "$ref": "#/$defs/visibility"
+                }
+            }
+        },
+        "MicroChart.Generic": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "description": "Represents the type of the MicroChart",
+                    "type": "string",
+                    "enum": [
+                        "Line",
+                        "Column",
+                        "HarveyBall",
+                        "Radial"
+                    ]
                 }
             }
         },
@@ -4139,12 +3141,6 @@
                 },
                 "staleWhileRevalidate": {
                     "description": "Should we show stale cache while revalidating",
-                    "type": "boolean",
-                    "default": false
-                },
-                "noStore": {
-                    "description": "[Deprecated] Set to true to disable caching for this card",
-                    "deprecated": true,
                     "type": "boolean",
                     "default": false
                 },
@@ -4604,20 +3600,6 @@
                 {
                     "type": "boolean",
                     "default": false
-                },
-                {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "description": "[Deprecated]",
-                    "deprecated": true,
-                    "properties": {
-                        "url": {
-                            "type": "string"
-                        },
-                        "target": {
-                            "$ref": "#/$defs/target"
-                        }
-                    }
                 }
             ]
         },
@@ -4696,24 +3678,6 @@
                         }
                     ]
                 },
-                "url": {
-                    "description": "[Deprecated] Defines the URL string",
-                    "deprecated": true,
-                    "type": "string"
-                },
-                "target": {
-                    "description": "[Deprecated] Specifies where to open the 'url', if it is provided",
-                    "deprecated": true,
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/target"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
                 "identifier": {
                     "oneOf": [
                         {
@@ -4785,11 +3749,6 @@
                 "src": {
                     "type": "string",
                     "description": "Represents icon name or source URL"
-                },
-                "text": {
-                    "type": "string",
-                    "description": "[Deprecated] Represents text that will be displayed in the icon",
-                    "deprecated": true
                 },
                 "initials": {
                     "type": "string",
@@ -5006,15 +3965,6 @@
                 }
             }
         },
-        "target_0": {
-            "description": "Specifies where to open an URL",
-            "type": "string",
-            "enum": [
-                "_blank",
-                "_self"
-            ],
-            "default": "_blank"
-        },
         "ContentType.Object.Item.ValueEntry": {
             "description": "Represents a single value entry within the valueEntries array of an Object group item",
             "type": "object",
@@ -5115,7 +4065,7 @@
                     "type": "string"
                 },
                 "type": {
-                    "description": "Defines the type of the displayed information. Some of the types are deprecated",
+                    "description": "Defines the type of the displayed information.",
                     "type": "string",
                     "oneOf": [
                         {
@@ -5131,10 +4081,6 @@
                                 "DateRange",
                                 "RatingIndicator",
                                 "RadioButtonGroup",
-                                "phone",
-                                "email",
-                                "link",
-                                "text",
                                 "Image"
                             ],
                             "default": "Default"
@@ -5143,28 +4089,6 @@
                             "$ref": "#/$defs/simpleBinding"
                         }
                     ]
-                },
-                "url": {
-                    "description": "[Deprecated] Defines the URL string. Works only with items of type 'link'",
-                    "deprecated": true,
-                    "type": "string"
-                },
-                "target": {
-                    "description": "[Deprecated] Specifies the target of the link - it works like the target property of the HTML 'a' tag. Works only with items of type 'link'",
-                    "deprecated": true,
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/target"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "emailSubject": {
-                    "description": "[Deprecated] Represents the subject of the email. Works only with item of type 'email'",
-                    "deprecated": true,
-                    "type": "string"
                 },
                 "actions": {
                     "description": "Defines actions that can be applied on the group item",
@@ -5615,11 +4539,6 @@
                     "description": "The name of the measure",
                     "type": "string"
                 },
-                "label": {
-                    "description": "[Deprecated] Label for the measure",
-                    "deprecated": true,
-                    "type": "string"
-                },
                 "value": {
                     "type": "string",
                     "description": "Binding path to the data"
@@ -5633,11 +4552,6 @@
             "properties": {
                 "name": {
                     "description": "The name of the dimension",
-                    "type": "string"
-                },
-                "label": {
-                    "description": "[Deprecated] Label for the dimension",
-                    "deprecated": true,
                     "type": "string"
                 },
                 "value": {
@@ -5659,78 +4573,6 @@
                                 "date"
                             ],
                             "default": "string"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                }
-            }
-        },
-        "ContentType.Analytical.AxisText": {
-            "description": "Represents descriptive text of the axis",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "visible": {
-                    "description": "Represents the visibility state of the descriptive axis text",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "ContentType.Analytical.DataLabel": {
-            "description": "Represents value attributes in the plot area",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "visible": {
-                    "description": "Visibility of the data labels",
-                    "$ref": "#/$defs/visibility"
-                },
-                "showTotal": {
-                    "description": "Visibility of data label for total value in some charts",
-                    "$ref": "#/$defs/visibility"
-                }
-            }
-        },
-        "ContentType.Analytical.Legend": {
-            "description": "[Deprecated] Represents chart legend attributes",
-            "deprecated": true,
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "visible": {
-                    "description": "Defines whether the legend will be visible",
-                    "$ref": "#/$defs/visibility"
-                },
-                "position": {
-                    "description": "Defines where the legend will be positioned",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "enum": [
-                                "Top",
-                                "Bottom",
-                                "Left",
-                                "Right"
-                            ],
-                            "default": "Right"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
-                },
-                "alignment": {
-                    "description": "Defines how the legend will be aligned",
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "enum": [
-                                "TopLeft",
-                                "Center"
-                            ],
-                            "default": "TopLeft"
                         },
                         {
                             "$ref": "#/$defs/simpleBinding"
@@ -5767,11 +4609,6 @@
                             "$ref": "#/$defs/simpleBinding"
                         }
                     ]
-                },
-                "text": {
-                    "description": "[Deprecated] Initials for the avatar. Up to 2 symbols. If the image provided to the 'src' property fails to load, then the text will be shown",
-                    "deprecated": true,
-                    "type": "string"
                 },
                 "initials": {
                     "description": "Used as fallback if the 'src' property is not set or there is an issue with the resource. Up to two Latin letters can be displayed",
@@ -6136,25 +4973,16 @@
             "default": "Neutral"
         },
         "MicroChart": {
-            "description": "Describes the attributes of the MicroChart",
+            "description": "[Experimental] Describes MicroChart attributes",
             "oneOf": [
+                {
+                    "$ref": "#/$defs/MicroChart.Generic"
+                },
                 {
                     "$ref": "#/$defs/MicroChart.Bullet"
                 },
                 {
                     "$ref": "#/$defs/MicroChart.StackedBar"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.Line"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.Column"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.HarveyBall"
-                },
-                {
-                    "$ref": "#/$defs/MicroChart.Radial"
                 }
             ]
         },
@@ -6324,11 +5152,6 @@
                         }
                     ]
                 },
-                "text": {
-                    "description": "[Deprecated] Initials for the avatar. Up to 2 symbols. If the image provided to the 'src' property fails to load, then the text will be shown",
-                    "deprecated": true,
-                    "type": "string"
-                },
                 "initials": {
                     "description": "Used as fallback if the 'src' property is not set or there is an issue with the resource. Up to two Latin letters can be displayed",
                     "type": "string"
@@ -6455,26 +5278,8 @@
                         }
                     ]
                 },
-                "url": {
-                    "description": "[Deprecated] Represents the URL that will be used as navigation target",
-                    "deprecated": true,
-                    "type": "string"
-                },
                 "parameters": {
                     "description": "Parameters passed to the navigation action handler"
-                },
-                "target": {
-                    "description": "[Deprecated] Specifies where to open the 'url', if it is provided",
-                    "deprecated": true,
-                    "type": "string",
-                    "oneOf": [
-                        {
-                            "$ref": "#/$defs/target"
-                        },
-                        {
-                            "$ref": "#/$defs/simpleBinding"
-                        }
-                    ]
                 }
             },
             "allOf": [
@@ -6705,11 +5510,6 @@
                     "description": "Represents the status of the card",
                     "$ref": "#/$defs/status"
                 },
-                "closeButton": {
-                    "description": "[Experimental] Represents the Close button when a card is opened by the ShowCard action",
-                    "$ref": "#/$defs/closeButton",
-                    "deprecated": true
-                },
                 "wrappingType": {
                     "description": "The wrapping type for texts inside the header",
                     "$ref": "#/$defs/wrappingType"
@@ -6818,11 +5618,6 @@
                 "status": {
                     "description": "Represents the status of the card",
                     "$ref": "#/$defs/status"
-                },
-                "closeButton": {
-                    "description": "[Experimental] Represents the Close button when a card is opened by the ShowCard action",
-                    "$ref": "#/$defs/closeButton",
-                    "deprecated": true
                 },
                 "wrappingType": {
                     "description": "The wrapping type for texts inside the header",
@@ -7021,9 +5816,8 @@
                     }
                 },
                 "actions": {
-                    "description": "[Deprecated] Defines actions that can be applied on the content",
+                    "description": "Defines actions that can be applied on the content",
                     "type": "array",
-                    "deprecated": true,
                     "items": {
                         "$ref": "#/$defs/action"
                     }
@@ -7224,7 +6018,7 @@
                     ]
                 },
                 "chartProperties": {
-                    "description": "Chart configuration",
+                    "description": "[Experimental] Chart configuration",
                     "oneOf": [
                         {
                             "type": "object"
@@ -7236,68 +6030,6 @@
                 },
                 "minHeight": {
                     "$ref": "#/$defs/minHeight"
-                },
-                "legend": {
-                    "$ref": "#/$defs/ContentType.Analytical.Legend"
-                },
-                "plotArea": {
-                    "description": "[Deprecated] Describes the plotArea properties",
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                        "dataLabel": {
-                            "$ref": "#/$defs/ContentType.Analytical.DataLabel"
-                        },
-                        "categoryAxisText": {
-                            "$ref": "#/$defs/ContentType.Analytical.AxisText"
-                        },
-                        "valueAxisText": {
-                            "$ref": "#/$defs/ContentType.Analytical.AxisText"
-                        }
-                    },
-                    "deprecated": true
-                },
-                "title": {
-                    "description": "[Deprecated] Represents title attributes",
-                    "deprecated": true,
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                        "visible": {
-                            "description": "Represents the visibility state of the title",
-                            "$ref": "#/$defs/visibility"
-                        },
-                        "text": {
-                            "description": "Represents a title text",
-                            "type": "string"
-                        },
-                        "alignment": {
-                            "description": "Represents the title alignment",
-                            "oneOf": [
-                                {
-                                    "enum": [
-                                        "Left",
-                                        "Center",
-                                        "Right"
-                                    ],
-                                    "default": "Center"
-                                },
-                                {
-                                    "$ref": "#/$defs/simpleBinding"
-                                }
-                            ]
-                        }
-                    }
-                },
-                "measureAxis": {
-                    "description": "[Deprecated] Represents the value set for measure axis",
-                    "deprecated": true,
-                    "type": "string"
-                },
-                "dimensionAxis": {
-                    "description": "[Deprecated] Represents the value set for dimension axis",
-                    "deprecated": true,
-                    "type": "string"
                 },
                 "dimensions": {
                     "type": "array",
@@ -7326,7 +6058,6 @@
                     }
                 },
                 "actionableArea": {
-                    "description": "Defines which part of the content triggers the configured actions",
                     "oneOf": [
                         {
                             "enum": [
@@ -8102,7 +6833,7 @@
         },
         "simpleBinding": {
             "type": "string",
-            "pattern": "^\\{.*\\}$"
+            "pattern": "\\{.*\\}"
         },
         "definingRequest": {
             "type": "object",
@@ -8187,6 +6918,79 @@
                 "position": {
                     "description": "Position of extended actions in Quick View",
                     "type": "integer"
+                }
+            }
+        },
+        "tab_setting": {
+            "description": "Represents the tab specific properties - properties that are passed to a particular tab in a card",
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+                "annotationPath": {
+                    "description": "Represents the annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "selectionAnnotationPath": {
+                    "description": "Represents the selection annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "chartAnnotationPath": {
+                    "description": "Represents the chart annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "presentationAnnotationPath": {
+                    "description": "Represents the presentation annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "dataPointAnnotationPath": {
+                    "description": "Represents the data point annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "identificationAnnotationPath": {
+                    "description": "Represents the identification annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "dynamicSubtitleAnnotationPath": {
+                    "description": "Represents the dynamic subtitle annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
+                },
+                "value": {
+                    "description": "Represents the drop down value to be shown",
+                    "type": "string"
+                },
+                "chartProperties": {
+                    "description": "This property is responsible for setting specific chart settings",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "plotArea": {
+                            "$ref": "#/$defs/plotAreaDef"
+                        },
+                        "timeAxis": {
+                            "$ref": "#/$defs/timeAxisDef"
+                        }
+                    }
+                },
+                "colorPalette": {
+                    "description": "Represents the configuration to customize the column stacked chart",
+                    "oneOf": [
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        },
+                        {
+                            "type": "object"
+                        }
+                    ]
                 }
             }
         },
@@ -8293,84 +7097,9 @@
                     "type": "string",
                     "enum": [
                         "auto"
-                    ],
-                    "deprecated": true,
-                    "description": "[Deprecated] Value auto is deprecated"
-                }
-            ]
-        },
-        "tab_setting": {
-            "description": "Represents the tab specific properties - properties that are passed to a particular tab in a card",
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-                "annotationPath": {
-                    "description": "Represents the annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "selectionAnnotationPath": {
-                    "description": "Represents the selection annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "chartAnnotationPath": {
-                    "description": "Represents the chart annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "presentationAnnotationPath": {
-                    "description": "Represents the presentation annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "dataPointAnnotationPath": {
-                    "description": "Represents the data point annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "identificationAnnotationPath": {
-                    "description": "Represents the identification annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "dynamicSubtitleAnnotationPath": {
-                    "description": "Represents the dynamic subtitle annotation path",
-                    "type": "string",
-                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|@#]*$"
-                },
-                "value": {
-                    "description": "Represents the drop down value to be shown",
-                    "type": "string"
-                },
-                "chartProperties": {
-                    "description": "This property is responsible for setting specific chart settings",
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                        "plotArea": {
-                            "$ref": "#/$defs/plotAreaDef"
-                        },
-                        "timeAxis": {
-                            "$ref": "#/$defs/timeAxisDef"
-                        }
-                    }
-                },
-                "colorPalette": {
-                    "description": "Represents the configuration to customize the column stacked chart",
-                    "oneOf": [
-                        {
-                            "type": "array",
-                            "items": {
-                                "type": "object"
-                            }
-                        },
-                        {
-                            "type": "object"
-                        }
                     ]
                 }
-            }
+            ]
         },
         "card_setting": {
             "description": "Represents the card specific properties - properties that are passed to the card",
@@ -8415,20 +7144,6 @@
                         "type": "XTIT",
                         "comment": "Card subtitle which is displayed in the card header"
                     }
-                },
-                "showTimeAxis": {
-                    "description": "[Deprecated] Represents the flag to enable/disable time axis for analytical timeseries cards",
-                    "type": "boolean",
-                    "default": true,
-                    "anyOf": [
-                        {
-                            "const": true
-                        },
-                        {
-                            "const": false,
-                            "deprecated": true
-                        }
-                    ]
                 },
                 "valueSelectionInfo": {
                     "description": "Represents things like people, number of items",
@@ -8626,6 +7341,14 @@
                             "type": "object"
                         }
                     ]
+                },
+                "tabs": {
+                    "description": "Represents the card with view switch control",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/tab_setting"
+                    }
                 }
             }
         },
@@ -8647,10 +7370,6 @@
             ],
             "additionalProperties": false,
             "properties": {
-                "sequencePos": {
-                    "description": "Represents the position of the card in the sequence",
-                    "type": "integer"
-                },
                 "model": {
                     "description": "Represents the model for the card",
                     "type": "string",
@@ -8663,14 +7382,6 @@
                 },
                 "settings": {
                     "$ref": "#/$defs/card_setting"
-                },
-                "tabs": {
-                    "description": "Represents the card with view switch control",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                        "$ref": "#/$defs/tab_setting"
-                    }
                 }
             }
         },
@@ -9113,8 +7824,71 @@
                 }
             }
         },
+        "actualTargetAdditionComponentUsageFlex": {
+            "type": "object",
+            "required": [
+                "id",
+                "usage",
+                "type"
+            ],
+            "properties": {
+                "usage": {
+                    "description": "Represents the componentUsage of the component that will be created",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Represents the id of the created view or component",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Represents the type of the type Component",
+                    "type": "string",
+                    "enum": [
+                        "Component"
+                    ]
+                },
+                "level": {
+                    "description": "Represents the level of the current component which is used to define the transition direction when navigate to this component",
+                    "type": "number",
+                    "multipleOf": 1
+                }
+            }
+        },
+        "actualTargetAdditionStandardFlex": {
+            "type": "object",
+            "required": [
+                "id",
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "description": "Represents the name of a view or component that will be created",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Represents the id of the created view or component",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "Represents a prefix that is prepended in front of the view or component name",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Represents the type of the type View or Component",
+                    "type": "string",
+                    "enum": [
+                        "View",
+                        "Component"
+                    ]
+                },
+                "level": {
+                    "description": "Represents the level of the current view/component which is used to define the transition direction when navigate to this view/component",
+                    "type": "number",
+                    "multipleOf": 1
+                }
+            }
+        },
         "actualTargetAdditionComponentUsage": {
-            "description": "Represents target configuration properties for component usage routing scenarios where targets reference reusable components",
             "type": "object",
             "required": [
                 "usage",
@@ -9144,7 +7918,6 @@
             }
         },
         "actualTargetAdditionStandard": {
-            "description": "Represents the target configuration properties for modern routing implementations with view or component targets",
             "type": "object",
             "required": [
                 "name"
@@ -9163,7 +7936,7 @@
                     "type": "string"
                 },
                 "type": {
-                    "description": "Represents the type of the target: View or Component",
+                    "description": "Represents the type of the type View or Component",
                     "type": "string",
                     "enum": [
                         "View",
@@ -9172,36 +7945,6 @@
                 },
                 "level": {
                     "description": "Represents the level of the current view/component which is used to define the transition direction when navigate to this view/component",
-                    "type": "number",
-                    "multipleOf": 1
-                }
-            }
-        },
-        "legacyTargetAddition": {
-            "description": "Represents legacy target configuration properties for backward compatibility with older routing implementations",
-            "type": "object",
-            "required": [
-                "viewName"
-            ],
-            "properties": {
-                "viewName": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents the name of a view that will be created. Please use 'name' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewPath', 'viewLevel' as well.",
-                    "type": "string"
-                },
-                "viewId": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents the id of the created view. Please use 'id' property instead together with the 'type' property set to 'View'. The same applies to 'viewName', 'viewPath', 'viewLevel' as well.",
-                    "type": "string"
-                },
-                "viewPath": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents a prefix that is prepended in front of the viewName. Please use 'path' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewLevel' as well.",
-                    "type": "string"
-                },
-                "viewLevel": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view. Please use 'level' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewPath' as well.",
                     "type": "number",
                     "multipleOf": 1
                 }
@@ -9279,33 +8022,6 @@
                 }
             }
         },
-        "legacyTargetAdditionWithoutRequiredProp": {
-            "description": "Represents legacy target configuration properties without required properties for more flexible backward compatibility scenarios",
-            "type": "object",
-            "properties": {
-                "viewName": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents the name of a view that will be created. Please use 'name' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewPath', 'viewLevel' as well.",
-                    "type": "string"
-                },
-                "viewId": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents the id of the created view. Please use 'id' property instead together with the 'type' property set to 'View'. The same applies to 'viewName', 'viewPath', 'viewLevel' as well.",
-                    "type": "string"
-                },
-                "viewPath": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents a prefix that is prepended in front of the viewName. Please use 'path' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewLevel' as well.",
-                    "type": "string"
-                },
-                "viewLevel": {
-                    "deprecated": true,
-                    "description": "[Deprecated] Represents the level of the current view which is used to define the transition direction when navigate to this view. Please use 'level' property instead together with the 'type' property set to 'View'. The same applies to 'viewId', 'viewName', 'viewPath' as well.",
-                    "type": "number",
-                    "multipleOf": 1
-                }
-            }
-        },
         "target": {
             "description": "Represents the definition of each target",
             "type": "object",
@@ -9315,7 +8031,11 @@
                     "type": "string"
                 },
                 "viewType": {
-                    "$ref": "#/$defs/viewTypeDefinition"
+                    "description": "Represents the type of view that is going to be created",
+                    "type": "string",
+                    "enum": [
+                        "XML"
+                    ]
                 },
                 "targetParent": {
                     "description": "Represents the id of the view that contains the control specified by the 'controlId'",
@@ -9385,38 +8105,7 @@
                 }
             ]
         },
-        "viewTypeDefinition": {
-            "description": "Represents the type of view that is going to be created",
-            "type": "string",
-            "oneOf": [
-                {
-                    "const": "XML",
-                    "description": "Value `XML` is used to create an XML view. This is the recommended view type to use. Other view types are deprecated and will be removed in future UI5 versions."
-                },
-                {
-                    "const": "JSON",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `JSON` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                },
-                {
-                    "const": "JS",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `JS` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                },
-                {
-                    "const": "HTML",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `HTML` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                },
-                {
-                    "const": "Template",
-                    "deprecated": true,
-                    "description": "[Deprecated] Value `Template` is deprecated and will be removed in UI5 version 2. Consider using `viewType: XML` or `typed views` instead."
-                }
-            ]
-        },
         "ui5setting": {
-            "description": "Represents UI5-specific settings and configuration options that can be applied to models.",
             "type": "object",
             "additionalProperties": true,
             "properties": {
@@ -9494,26 +8183,15 @@
                             "type": "string"
                         },
                         "type": {
-                            "$ref": "#/$defs/viewTypeDefinition"
+                            "description": "Represents the type of the view. Possible Values: XML",
+                            "type": "string",
+                            "enum": [
+                                "XML"
+                            ]
                         },
                         "id": {
                             "description": "Represents the id of the view",
                             "type": "string"
-                        },
-                        "async": {
-                            "description": "Configure the targets for asynchronous loading",
-                            "type": "boolean",
-                            "default": false,
-                            "oneOf": [
-                                {
-                                    "const": true
-                                },
-                                {
-                                    "const": false,
-                                    "deprecated": true,
-                                    "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                                }
-                            ]
                         }
                     }
                 }
@@ -9532,21 +8210,6 @@
                                 "routerClass": {
                                     "description": "Represents the router class",
                                     "type": "string"
-                                },
-                                "async": {
-                                    "description": "Indicates whether the Views in routing are loaded asyncly",
-                                    "type": "boolean",
-                                    "default": false,
-                                    "oneOf": [
-                                        {
-                                            "const": true
-                                        },
-                                        {
-                                            "const": false,
-                                            "deprecated": true,
-                                            "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                                        }
-                                    ]
                                 },
                                 "propagateTitle": {
                                     "description": "Indicates whether the targets which have type 'Component' should propagate their title to this component or not",
@@ -9573,9 +8236,6 @@
                             "$ref": "#/$defs/target"
                         },
                         {
-                            "$ref": "#/$defs/legacyTargetAdditionWithoutRequiredProp"
-                        },
-                        {
                             "$ref": "#/$defs/actualTargetAdditionStandardWithoutRequiredProp"
                         }
                     ]
@@ -9612,7 +8272,7 @@
                                             "$ref": "#/$defs/target"
                                         },
                                         {
-                                            "$ref": "#/$defs/legacyTargetAddition"
+                                            "$ref": "#/$defs/actualTargetAdditionStandard"
                                         }
                                     ]
                                 },
@@ -9622,14 +8282,7 @@
                                             "$ref": "#/$defs/target"
                                         },
                                         {
-                                            "oneOf": [
-                                                {
-                                                    "$ref": "#/$defs/actualTargetAdditionStandard"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/actualTargetAdditionComponentUsage"
-                                                }
-                                            ]
+                                            "$ref": "#/$defs/actualTargetAdditionComponentUsage"
                                         }
                                     ]
                                 }
@@ -9653,7 +8306,11 @@
                     "type": "string"
                 },
                 "type": {
-                    "$ref": "#/$defs/viewTypeDefinition"
+                    "description": "Represents the type of the view. Possible Values: XML",
+                    "type": "string",
+                    "enum": [
+                        "XML"
+                    ]
                 },
                 "id": {
                     "description": "Represents the id of the view",
@@ -9662,17 +8319,7 @@
                 "async": {
                     "description": "Configure the targets for asynchronous loading",
                     "type": "boolean",
-                    "default": false,
-                    "oneOf": [
-                        {
-                            "const": true
-                        },
-                        {
-                            "const": false,
-                            "deprecated": true,
-                            "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                        }
-                    ]
+                    "default": false
                 }
             }
         },
@@ -9690,21 +8337,6 @@
                                     "description": "Represents the router class",
                                     "type": "string"
                                 },
-                                "async": {
-                                    "description": "Indicates whether the Views in routing are loaded asyncly",
-                                    "type": "boolean",
-                                    "default": false,
-                                    "oneOf": [
-                                        {
-                                            "const": true
-                                        },
-                                        {
-                                            "const": false,
-                                            "deprecated": true,
-                                            "description": "[Deprecated] Value false is deprecated. Use async: true instead."
-                                        }
-                                    ]
-                                },
                                 "bypassed": {
                                     "description": "Represents information about targets to display when no route is matched",
                                     "type": "object",
@@ -9718,18 +8350,11 @@
                                             "$ref": "#/$defs/routeTarget"
                                         }
                                     }
-                                },
-                                "viewPath": {
-                                    "description": "Represents a prefix that is prepended in front of the viewName",
-                                    "type": "string"
                                 }
                             }
                         },
                         {
                             "$ref": "#/$defs/target"
-                        },
-                        {
-                            "$ref": "#/$defs/legacyTargetAdditionWithoutRequiredProp"
                         },
                         {
                             "$ref": "#/$defs/actualTargetAdditionStandardWithoutRequiredProp"
@@ -9768,25 +8393,7 @@
                                             "$ref": "#/$defs/target"
                                         },
                                         {
-                                            "type": "object",
-                                            "required": [
-                                                "viewName",
-                                                "viewId"
-                                            ],
-                                            "properties": {
-                                                "viewName": {
-                                                    "description": "Represents the name of a view that will be created",
-                                                    "type": "string"
-                                                },
-                                                "viewId": {
-                                                    "description": "Represents the id of the created view",
-                                                    "type": "string"
-                                                },
-                                                "viewPath": {
-                                                    "description": "Represents a prefix that is prepended in front of the viewName",
-                                                    "type": "string"
-                                                }
-                                            }
+                                            "$ref": "#/$defs/actualTargetAdditionStandardFlex"
                                         }
                                     ]
                                 },
@@ -9796,62 +8403,7 @@
                                             "$ref": "#/$defs/target"
                                         },
                                         {
-                                            "oneOf": [
-                                                {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "name",
-                                                        "id"
-                                                    ],
-                                                    "properties": {
-                                                        "name": {
-                                                            "description": "Represents the name of a view or component that will be created",
-                                                            "type": "string"
-                                                        },
-                                                        "id": {
-                                                            "description": "Represents the id of the created view or component",
-                                                            "type": "string"
-                                                        },
-                                                        "path": {
-                                                            "description": "Represents a prefix that is prepended in front of the view or component name",
-                                                            "type": "string"
-                                                        },
-                                                        "type": {
-                                                            "description": "Represents the type of the type View or Component",
-                                                            "type": "string",
-                                                            "enum": [
-                                                                "View",
-                                                                "Component"
-                                                            ]
-                                                        }
-                                                    }
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "usage",
-                                                        "id",
-                                                        "type"
-                                                    ],
-                                                    "properties": {
-                                                        "usage": {
-                                                            "description": "Represents the componentUsage of the component that will be created",
-                                                            "type": "string"
-                                                        },
-                                                        "id": {
-                                                            "description": "Represents the id of the created view or component",
-                                                            "type": "string"
-                                                        },
-                                                        "type": {
-                                                            "description": "Represents the type of the type Component",
-                                                            "type": "string",
-                                                            "enum": [
-                                                                "Component"
-                                                            ]
-                                                        }
-                                                    }
-                                                }
-                                            ]
+                                            "$ref": "#/$defs/actualTargetAdditionComponentUsageFlex"
                                         }
                                     ]
                                 }
@@ -10082,9 +8634,8 @@
             ]
         },
         "resourceRoot": {
-            "description": "Represents the resource root path relative to the application root. Used to define custom resource paths for loading modules and resources",
             "type": "string",
-            "pattern": "^((\\.\\/)?\\w+\\/?)+$"
+            "pattern": "^((\\.(?!\\.)\\/)?\\w+\\/?)+$"
         },
         "model": {
             "description": "Represents sapui5 model name",
@@ -10185,25 +8736,8 @@
             }
         },
         "resource": {
-            "description": "Represents additional resources that need to be loaded for the component",
             "type": "object",
             "properties": {
-                "js": {
-                    "description": "[Deprecated] Specifies additional JavaScript resources of the Component. Since 1.94, the usage of JavaScript resources is deprecated. Please use regular dependencies via 'sap.ui.define()' or 'sap.ui.require()' instead.",
-                    "deprecated": true,
-                    "type": "array",
-                    "items": {
-                        "type": "object",
-                        "required": [
-                            "uri"
-                        ],
-                        "properties": {
-                            "uri": {
-                                "type": "string"
-                            }
-                        }
-                    }
-                },
                 "css": {
                     "description": "Specifies additional CSS resources of the Component.",
                     "type": "array",
