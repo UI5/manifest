@@ -1,8 +1,5 @@
 # Changelog
-All notable changes to this project will be documented in this file.
-This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-<a name="Unreleased"></a>
+## v1.28.0
 
-<a name="v1.28.0"></a>
-## [v1.28.0] - 2026-03-10
+- Reconcile descriptor version acceptance and bounded UI5 mappings for this release. Verified minimum UI5 version: 1.84.
