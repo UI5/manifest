@@ -174,7 +174,8 @@ export type JSONSchemaForSAPUI5Namespace = {
     | "1.13.0"
     | "1.14.0"
     | "1.15.0"
-    | "1.16.0";
+    | "1.16.0"
+    | "1.17.0";
   resources?: Resource;
   /**
    * Represents the explicit usage declaration for UI5 reuse components
@@ -371,6 +372,10 @@ export type JSONSchemaForSAPUI5Namespace = {
    * Represents an indicator whether app variant is flex extension point enabled
    */
   flexExtensionPointEnabled?: boolean;
+  /**
+   * Represents an indicator whether app is a cloud developer adaptation, filled automatically during build.
+   */
+  isCloudDevAdaptation?: boolean;
   [k: string]: unknown;
 } & (
   | {
@@ -683,8 +688,10 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.48.0"
     | "1.49.0"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
-    | "1.52.0";
+    | "1.52.0"
+    | "1.53.0";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
    */
@@ -2963,7 +2970,7 @@ export interface ResizableLayoutVariantCardProperties {
  * Represents Insights attributes
  */
 export interface JSONSchemaForSAPInsightsNamespace {
-  _version?: "1.0.0" | "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0";
+  _version?: "1.0.0" | "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0";
   /**
    * Represents mandatory unique app identifier of the app containing self manifest.
    */
@@ -2993,7 +3000,7 @@ export interface JSONSchemaForSAPInsightsNamespace {
    */
   visible?: boolean;
   /**
-   * Represents the display order of Insights card
+   * Deprecated: Represents the display order of Insights card
    */
   rank?: number;
   /**
@@ -3010,6 +3017,54 @@ export interface JSONSchemaForSAPInsightsNamespace {
     dtMiddleware?: string;
     [k: string]: unknown;
   };
+  /**
+   * New property representing the display order of Insights card
+   */
+  ranking?: string;
+  /**
+   * Array of all supported chart type allowed for transformation.
+   */
+  allowedChartTypes?: (
+    | "bar"
+    | "column"
+    | "line"
+    | "bullet"
+    | "vertical_bullet"
+    | "100_stacked_bar"
+    | "100_stacked_column"
+    | "waterfall"
+    | "horizontal_waterfall"
+    | "area"
+    | "radar"
+    | "combination"
+    | "stacked_bar"
+    | "stacked_column"
+    | "stacked_combination"
+    | "horizontal_stacked_combination"
+    | "pie"
+    | "donut"
+    | "dual_bar"
+    | "dual_column"
+    | "dual_line"
+    | "dual_stacked_bar"
+    | "dual_stacked_column"
+    | "dual_combination"
+    | "dual_horizontal_combination"
+    | "dual_stacked_combination"
+    | "dual_horizontal_stacked_combination"
+    | "100_dual_stacked_bar"
+    | "100_dual_stacked_column"
+    | "scatter"
+    | "heatmap"
+    | "timeseries_column"
+    | "timeseries_line"
+    | "timeseries_scatter"
+    | "timeseries_stacked_column"
+    | "timeseries_100_stacked_column"
+    | "timeseries_bullet"
+    | "timeseries_waterfall"
+    | "timeseries_stacked_combination"
+  )[];
 }
 /**
  * Represents WDA specific attributes
