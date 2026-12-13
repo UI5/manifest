@@ -695,6 +695,7 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.48.0"
     | "1.49.0"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
     | "1.52.0"
     | "1.53.0"
@@ -703,13 +704,16 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.56.0"
     | "1.57.0"
     | "1.58.0"
+    | "1.58.1"
     | "1.59.0"
     | "1.60.0"
     | "1.61.0"
+    | "1.61.1"
     | "1.62.0"
     | "1.63.0"
     | "1.64.0"
-    | "1.65.0";
+    | "1.65.0"
+    | "1.66.0";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
    */
@@ -3664,7 +3668,7 @@ export interface JSONSchemaForSapCardsApNamespace {
   /**
    * Represents attributes format version.
    */
-  _version?: "1.0.0";
+  _version?: "1.0.0" | "1.1.0";
   /**
    * Represents an object with reference to the generated cards
    */
@@ -3699,5 +3703,9 @@ export interface ManifestSettings {
    * Represents the local uri of the generated card
    */
   localUri?: string;
+  /**
+   * Represents a switch to hide actions from the shared card
+   */
+  hideActions?: boolean;
   [k: string]: unknown;
 }
