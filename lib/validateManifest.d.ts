@@ -1,4 +1,4 @@
-import { ValidateFunction } from "ajv/dist/2020.js";
+import { type ValidateFunction } from "ajv/dist/2020.js";
 /** A single validation error, mirroring the shape of an Ajv `ErrorObject`. */
 export interface ManifestValidationError {
     keyword: string;
@@ -36,7 +36,7 @@ export interface ValidateManifestOptions extends CreateManifestValidatorOptions 
  * the schema is compiled only once.
  *
  * The validator is selected from the schema's `$schema` property: `2020-12` uses the
- * 2020-12 validator, `draft-07` uses the Draft-07 validator. Any other value — including
+ * 2020-12 validator; `draft-07` and `draft-04` use their respective semantics. Any other value — including
  * a missing `$schema` — is rejected.
  *
  * @param schema The manifest schema. Defaults to the `schema.json` shipped with this package.
