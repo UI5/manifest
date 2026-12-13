@@ -695,6 +695,7 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.48.0"
     | "1.49.0"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
     | "1.52.0"
     | "1.53.0"
@@ -703,14 +704,17 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.56.0"
     | "1.57.0"
     | "1.58.0"
+    | "1.58.1"
     | "1.59.0"
     | "1.60.0"
     | "1.61.0"
+    | "1.61.1"
     | "1.62.0"
     | "1.63.0"
     | "1.64.0"
     | "1.65.0"
     | "1.66.0"
+    | "1.67.0"
     | "1.67.2";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
@@ -1556,7 +1560,7 @@ export interface RoutingFlexEnabled {
       /**
        * Represents one or multiple names of targets that are displayed when no route is matched
        */
-      target: [] | [string | RouteTargetObject] | string | RouteTargetObject;
+      target: unknown[] | string | RouteTargetObject;
     };
     /**
      * Represents a prefix that is prepended in front of the viewName
@@ -1716,7 +1720,7 @@ export interface RouteWithoutName {
   /**
    * Represents one or multiple names of targets which are displayed when the route is matched
    */
-  target?: [] | [string | RouteTargetObject] | string | RouteTargetObject;
+  target?: unknown[] | string | RouteTargetObject;
   /**
    * Represents the name of the target where the 'title' information should be taken
    */
@@ -1772,7 +1776,7 @@ export interface Routing {
       /**
        * Represents one or multiple names of targets that are displayed when no route is matched
        */
-      target: [] | [string | RouteTargetObject] | string | RouteTargetObject;
+      target: unknown[] | string | RouteTargetObject;
     };
     [k: string]: unknown;
   } & Target &
