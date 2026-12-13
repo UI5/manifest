@@ -1,1668 +1,1668 @@
 {
-  "title": "SAP JSON schema for Web Application Manifest File",
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "object",
-  "required": [
-    "_version",
-    "sap.app",
-    "sap.ui"
-  ],
-  "additionalProperties": false,
-  "properties": {
-    "_version": {
-      "description": "Represents Application Descriptor format version. It is managed by schema owner",
-      "type": "string",
-      "enum": [
-        "1.1.0",
-        "1.2.0",
-        "1.3.0",
-        "1.4.0"
-      ]
-    },
-    "start_url": {
-      "description": "Represents the URL that the developer would prefer the user agent load when the user launches the web application",
-      "type": "string"
-    },
-    "sap.app": {
-      "title": "JSON schema for SAP.APP Namespace",
-      "description": "Represents general application attributes",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "type",
-        "title",
-        "embeddedBy"
-      ],
-      "properties": {
+    "title": "SAP JSON schema for Web Application Manifest File",
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "required": [
+        "_version",
+        "sap.app",
+        "sap.ui"
+    ],
+    "additionalProperties": false,
+    "properties": {
         "_version": {
-          "description": "Application attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0",
-            "1.3.0",
-            "1.4.0"
-          ]
+            "description": "Represents Application Descriptor format version. It is managed by schema owner",
+            "type": "string",
+            "enum": [
+                "1.1.0",
+                "1.2.0",
+                "1.3.0",
+                "1.4.0"
+            ]
         },
-        "sourceTemplate": {
-          "description": "Represents the template from which the app was generated",
-          "type": "object",
-          "required": [
-            "id",
-            "version"
-          ],
-          "properties": {
-            "id": {
-              "description": "Represents id of the template from which the app was generated ",
-              "type": "string"
-            },
-            "version": {
-              "description": "Represents the version of the template from which the app was generated",
-              "type": "string"
-            }
-          }
-        },
-        "id": {
-          "description": "Represents mandatory unique app identifier which must correspond to component 'id/namespace'",
-          "$ref": "#/definitions/id_def"
-        },
-        "type": {
-          "description": "Represents type of an application and can be application or component or library",
-          "type": "string",
-          "enum": [
-            "application",
-            "component",
-            "library"
-          ]
-        },
-        "i18n": {
-          "description": "Represents path inside the app to the properties file containing text symbols for the Descriptor",
-          "type": "string",
-          "default": "i18n/i18n.properties"
-        },
-        "embeddedBy": {
-          "description": "Represents relative path back to the manifest.json of an embedding component or library (mandatory for nested 'manifest.json')",
-          "type": "string"
-        },
-        "title": {
-          "description": "Represents language-dependent mandatory title",
-          "$ref": "#/definitions/i18n_key"
-        },
-        "subTitle": {
-          "description": "Represents language-dependent additional information to the title",
-          "$ref": "#/definitions/i18n_key"
-        },
-        "description": {
-          "description": "Represents language-dependent description",
-          "$ref": "#/definitions/i18n_key"
-        },
-        "ach": {
-          "description": "Represents application component hierarchy",
-          "type": "string",
-          "pattern": "^([a-zA-Z]{2,3})(\\-[a-zA-Z0-9]{1,6})*$"
-        },
-        "dataSources": {
-          "description": "Represents used data sources with a unique key/alias",
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[a-zA-Z0-9_\\.\\-]*$": {
-              "$ref": "#/definitions/dataSource"
-            }
-          }
-        },
-        "cdsViews": {
-          "description": "Represents array of directly used CDS views, which only to be added if directly used via INA protocol and not if used via OData service",
-          "type": "array",
-          "items": {
+        "start_url": {
+            "description": "Represents the URL that the developer would prefer the user agent load when the user launches the web application",
             "type": "string"
-          }
         },
-        "resources": {
-          "description": "Represents reference to a file (naming convention is resources.json) which contains list with all resources which the app needs",
-          "type": "string",
-          "enum": [
-            "resources.json"
-          ]
-        },
-        "openSourceComponents": {
-          "description": "Represents a collection of directly used open source libs (not when used via UI5 capsulation)",
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/openSource"
-          }
-        },
-        "offline": {
-          "description": "Represents indicator whether the app is running offline. Possible values are true or false (default)",
-          "type": "boolean",
-          "default": false
-        }
-      },
-      "definitions": {
-        "version": {
-          "type": "string"
-        }
-      }
-    },
-    "sap.ui": {
-      "title": "JSON schema for SAP.UI Namespace",
-      "description": "Represents general ui attributes",
-      "type": "object",
-      "required": [
-        "technology",
-        "deviceTypes"
-      ],
-      "properties": {
-        "_version": {
-          "description": "Represents UI attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0",
-            "1.3.0",
-            "1.4.0"
-          ]
-        },
-        "technology": {
-          "description": "Represents UI technology. The possible values are UI5 (default), WDA, NWBC and URL",
-          "type": "string",
-          "enum": [
-            "UI5",
-            "WDA",
-            "NWBC",
-            "GUI",
-            "URL"
-          ],
-          "default": "UI5"
-        },
-        "deviceTypes": {
-          "description": "Represents device types on which application is running. Supported device types are desktop, tablet and phone",
-          "allOf": [
-            {
-              "$ref": "#/definitions/deviceType"
-            },
-            {
-              "required": [
-                "desktop",
-                "tablet",
-                "phone"
-              ]
-            }
-          ]
-        },
-        "supportedThemes": {
-          "description": "Represents array of supported SAP themes such as sap_hcb, sap_bluecrystal",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "sap.ui5": {
-      "title": "JSON schema for SAP.UI5 Namespace",
-      "description": "Represents sapui5 attributes",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "dependencies",
-        "contentDensities"
-      ],
-      "properties": {
-        "_version": {
-          "description": " Represents SAPUI5 attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0",
-            "1.3.0"
-          ]
-        },
-        "resources": {
-          "description": "Represents paths to JavaScript/CSS resources that your app needs (app internal), formerly called '.includes'",
-          "$ref": "#/definitions/resource"
-        },
-        "dependencies": {
-          "description": "Represents external dependences such as libraries or components, that will be loaded by UI5 Core in the initialization phase of your Component and can be used after it",
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "libs": {
-              "description": "Represents the id (namespace) of the libraries that should be loaded by UI5 Core to be used in your component",
-              "type": "object",
-              "additionalProperties": false,
-              "patternProperties": {
-                "^([a-z][a-z0-9]{0,39})(\\.[a-z][a-z0-9]{0,39})*$": {
-                  "$ref": "#/definitions/lib"
-                }
-              }
-            },
-            "components": {
-              "description": "Represents the id (namespace) of the components that should be loaded by UI5 Core to be used in your component",
-              "type": "object",
-              "additionalProperties": false,
-              "patternProperties": {
-                "^([a-z_$][a-z0-9_$]{0,39}\\.)*([a-zA-Z_$][a-zA-Z0-9_$]{0,39})$": {
-                  "$ref": "#/definitions/component"
-                }
-              }
-            }
-          }
-        },
-        "models": {
-          "description": "Represents models which should be created/destroyed with the life-cycle of the component",
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[a-zA-Z0-9_\\.\\-\\|\\@]*$": {
-              "$ref": "#/definitions/model"
-            }
-          }
-        },
-        "resourceRoots": {
-          "description": "Represents relative path to the resource. Only relative path allowed, no '../' ",
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[a-zA-Z0-9_\\.\\-]*$": {
-              "$ref": "#/definitions/resourceRoot"
-            }
-          }
-        },
-        "rootView": {
-          "description": "Represents the name of the root view",
-          "$ref": "#/definitions/rootView_def"
-        },
-        "handleValidation": {
-          "description": "Represents the usage of validation handling by MessageManager for this component (enable/disable)",
-          "type": "boolean",
-          "default": false
-        },
-        "config": {
-          "description": "Represents the static configuration for components",
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "[\\s\\S]*": {
-              "$ref": "#/definitions/config"
-            }
-          }
-        },
-        "routing": {
-          "description": "Represents the configuration of routing",
-          "type": "object",
-          "properties": {
-            "config": {
-              "description": "Represents the default properties defined for route and target",
-              "allOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "routerClass": {
-                      "description": "Represents the router class",
-                      "type": "string"
-                    },
-                    "async": {
-                      "description": "Indicates whether the Views in routing are loaded asyncly",
-                      "type": "boolean",
-                      "default": false
-                    },
-                    "bypassed": {
-                      "description": "Represents information about targets to display when no route is matched",
-                      "type": "object",
-                      "additionalProperties": false,
-                      "required": [
-                        "target"
-                      ],
-                      "properties": {
-                        "target": {
-                          "description": "Represents one or multiple names of targets that are displayed when no route is matched",
-                          "$ref": "#/definitions/arrayOrString"
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  "$ref": "#/definitions/target"
-                }
-              ]
-            },
-            "routes": {
-              "oneOf": [
-                {
-                  "description": "Represents the definition of routes by providing an array with elements which contain the configuration for each route",
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/definitions/route"
-                  }
-                },
-                {
-                  "description": "Represents the definition of routes by providing an object with the route's name as the key and other route options in an object as the value",
-                  "type": "object",
-                  "patternProperties": {
-                    "[\\s\\S]*": {
-                      "$ref": "#/definitions/routeWithoutName"
-                    }
-                  }
-                }
-              ]
-            },
-            "targets": {
-              "description": "Represents the definition of targets",
-              "type": "object",
-              "patternProperties": {
-                "[\\s\\S]*": {
-                  "allOf": [
-                    {
-                      "$ref": "#/definitions/target"
-                    },
-                    {
-                      "type": "object",
-                      "required": [
-                        "viewName"
-                      ],
-                      "properties": {
-                        "viewName": {
-                          "description": "Represents the name of a view that will be created",
-                          "type": "string"
-                        }
-                      }
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "viewID": {
-                          "description": "Represents the id of the created view",
-                          "type": "string"
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "extends": {
-          "description": "Represents the extension of an additional component",
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "component": {
-              "description": "Represents the component name",
-              "$ref": "#/definitions/id_def"
-            },
-            "minVersion": {
-              "description": "Represents minimal version of the component",
-              "$ref": "#/definitions/version"
-            },
-            "extensions": {
-              "description": "Represents extensions of the component",
-              "type": "object"
-            }
-          }
-        },
-        "contentDensities": {
-          "description": "Represents object with content density modes the app is supporting. Supported density modes are 'cozy' and 'compact'",
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "compact",
-            "cozy"
-          ],
-          "properties": {
-            "compact": {
-              "description": "Represents indicator whether compact mode is supported",
-              "type": "boolean"
-            },
-            "cozy": {
-              "description": "Represents indicator whether cozy mode is supported",
-              "type": "boolean"
-            }
-          }
-        },
-        "componentName": {
-          "description": "Represents a name of the UI5 component",
-          "type": "string",
-          "pattern": "^([a-z_$][a-z0-9_$]{0,39}\\.)*([a-zA-Z_$][a-zA-Z0-9_$]{0,39})$"
-        },
-        "autoPrefixId": {
-          "description": "Enables the auto prefixing of IDs of ManagedObjects (e.g. Controls) which are created in context of the Component (e.g. createContent invocation)",
-          "type": "boolean"
-        }
-      },
-      "definitions": {
-        "deviceType": {
-          "type": "object",
-          "description": "Represents device types on which the app is running",
-          "additionalProperties": false,
-          "properties": {
-            "desktop": {
-              "description": "Represents indicator whether desktop device is supported, default true",
-              "type": "boolean"
-            },
-            "tablet": {
-              "description": "Represents indicator whether tablet device is supported, default true",
-              "type": "boolean"
-            },
-            "phone": {
-              "description": "Represents indicator whether phone device is supported, default true",
-              "type": "boolean"
-            }
-          }
-        }
-      }
-    },
-    "sap.platform.abap": {
-      "title": "JSON schema for SAP.PLATFORM.ABAP Namespace",
-      "description": "Represents ABAP platform specific attributes",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0"
-          ]
-        },
-        "uri": {
-          "description": "Represents the uri of the app in the ABAP system",
-          "type": "string"
-        },
-        "uriNwbc": {
-          "description": "Represents the alternative uri of the app in the ABAP system for starting the application",
-          "type": "string"
-        }
-      }
-    },
-    "sap.platform.hcp": {
-      "title": "JSON schema for SAP.PLATFORM.HCP Namespace",
-      "description": "Represents HANA Cloud Platform platform specific attributes",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0",
-            "1.3.0"
-          ]
-        },
-        "uri": {
-          "description": "Represents the uri of the app in the HANA Cloud Platform",
-          "type": "string"
-        },
-        "uriNwbc": {
-          "description": "Represents the alternative uri of the app in the ABAP system for starting the application",
-          "type": "string"
-        },
-        "providerAccount": {
-          "description": "Represents the provider account of the HTML5 application",
-          "type": "string"
-        },
-        "appName": {
-          "description": "Represents the HTML5 application name",
-          "type": "string",
-          "pattern": "^[a-z][a-z0-9]{0,29}$"
-        },
-        "appVersion": {
-          "description": "Represents the version of the HTML5 application",
-          "type": "string"
-        },
-        "multiVersionApp": {
-          "description": "Indicates that HCP application is multi-version enabled",
-          "type": "boolean"
-        }
-      }
-    },
-    "sap.fiori": {
-      "title": "JSON schema for SAP.FIORI Namespace",
-      "description": "Represents SAP Fiori  specific attributes",
-      "type": "object",
-      "required": [
-        "registrationIds",
-        "archeType"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0"
-          ]
-        },
-        "registrationIds": {
-          "description": "Represents array of registration ids, i.e. for Fiori apps fiori id(s)",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "archeType": {
-          "description": "Represents architecture type of an application. The supported types are transactional or analytical or factsheet or reusecomponent or fpmwebdynpro or designstudio",
-          "type": "string",
-          "enum": [
-            "transactional",
-            "analytical",
-            "factsheet",
-            "reusecomponent",
-            "fpmwebdynpro",
-            "designstudio"
-          ]
-        }
-      }
-    },
-    "sap.ui.generic.app": {
-      "title": "JSON schema for SAP.UI.GENERIC.APP Namespace",
-      "description": "Represents GENERIC APP specific attributes",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0"
-          ]
-        },
-        "settings": {
-          "description": "Represents global settings for the application controller",
-          "$ref": "#/definitions/setting_def"
-        },
-        "pages": {
-          "description": "Represents one ore more pages of an application. UI5 routing is created from the definitions in this section",
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/page"
-          }
-        }
-      }
-    },
-    "sap.flp": {
-      "title": "JSON schema for SAP.FLP Namespace",
-      "description": "Represents FLP specific attributes",
-      "type": "object",
-      "required": [
-        "type",
-        "config"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0"
-          ]
-        },
-        "tileSize": {
-          "description": "Represents size of the tile",
-          "type": "string",
-          "enum": [
-            "1x1",
-            "1x2"
-          ]
-        },
-        "type": {
-          "description": "Represents the type of FLP entry. It must be 'application' or 'tile' or 'plugin'",
-          "type": "string",
-          "enum": [
-            "application",
-            "tile",
-            "plugin"
-          ]
-        },
-        "config": {
-          "description": "Represents configuration parameters of the FLP entry",
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[a-zA-Z0-9\\_\\.\\-]*$": {
-              "description": "Represents the configuration key and values",
-              "type": "object"
-            }
-          }
-        }
-      }
-    },
-    "sap.ovp": {
-      "title": "JSON schema for SAP.OVP Namespace",
-      "description": "Represents OVP specific attributes",
-      "type": "object",
-      "required": [
-        "cards"
-      ],
-      "dependencies": {
-        "globalFilterModel": [
-          "globalFilterEntityType"
-        ],
-        "globalFilterEntityType": [
-          "globalFilterModel"
-        ]
-      },
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0"
-          ]
-        },
-        "globalFilterModel": {
-          "description": "Represents the name of global filter OData model, which  contains entities definition that are relevant for global filters",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@]*$"
-        },
-        "globalFilterEntityType": {
-          "description": "Represents the entity to use as global filter in the smart filter bar control",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@]*$"
-        },
-        "containerLayout": {
-          "description": "Represents the layout of the card container",
-          "type": "string",
-          "default": "easyScan",
-          "enum": [
-            "easyScan",
-            "dashboard"
-          ]
-        },
-        "cards": {
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[a-zA-Z0-9_\\.\\-]+$": {
-              "$ref": "#/definitions/card"
-            }
-          }
-        },
-        "dashboardLayout": {
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^cols_[0-9]+$": {
-              "$ref": "#/definitions/dashboardLayoutVariant"
-            }
-          }
-        }
-      }
-    },
-    "sap.wda": {
-      "title": "JSON schema for SAP.WDA Namespace",
-      "description": "Represents WDA specific attributes",
-      "type": "object",
-      "required": [
-        "applicationId"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0"
-          ]
-        },
-        "applicationId": {
-          "description": "Represents ID of an application",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9\\/\\_]{1,30}$"
-        },
-        "configId": {
-          "description": "Represents ID of an application configuration",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9\\/\\_]{1,32}$"
-        },
-        "flavorId": {
-          "description": "Represents SAP Screen Personas Flavor ID",
-          "type": "string",
-          "pattern": "^[A-F0-9]{1,32}$"
-        }
-      }
-    },
-    "sap.apf": {
-      "title": "JSON schema for SAP.APF Namespace",
-      "description": "Represents APF specific attributes",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0"
-          ]
-        },
-        "activateFilterReduction": {
-          "description": "Represents a switch to activate filter reduction so that filters in OData requests can be represented as ABAP select options",
-          "type": "boolean",
-          "default": false
-        },
-        "activateLrep": {
-          "description": "Represents a switch to activate LREP as the persistence for configurations and texts",
-          "type": "boolean",
-          "default": false
-        }
-      }
-    },
-    "sap.cloud.portal": {
-      "title": "JSON schema for SAP.CLOUD.PORTAL Namespace",
-      "description": "Represents Cloud Portal specific attributes",
-      "type": "object"
-    },
-    "sap.gui": {
-      "title": "JSON schema for SAP.GUI Namespace",
-      "description": "Represents GUI specific attributes",
-      "type": "object",
-      "required": [
-        "transaction"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0",
-            "1.2.0"
-          ]
-        },
-        "transaction": {
-          "description": "Represents transaction of an application",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9\\/\\_]{1,20}$"
-        },
-        "flavorId": {
-          "description": "Represents SAP Screen Personas Flavor ID",
-          "type": "string",
-          "pattern": "^[A-F0-9]{1,32}$"
-        }
-      }
-    },
-    "sap.ui.smartbusiness.app": {
-      "title": "JSON schema for SAP.UI.SMARTBUSINESS.APP Namespace",
-      "description": "Represents specific attributes for Smart Business  ",
-      "type": "object"
-    },
-    "sap.mobile": {
-      "title": "JSON schema for SAP.MOBILE Namespace",
-      "description": "Represents mobile specific attributes",
-      "type": "object",
-      "required": [
-        "definingRequests"
-      ],
-      "properties": {
-        "_version": {
-          "description": "Represents attributes format version. It is managed by namespace owner",
-          "type": "string",
-          "enum": [
-            "1.1.0"
-          ]
-        },
-        "definingRequests": {
-          "description": "Represents mobile specific attributes",
-          "type": "object",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[a-zA-Z0-9_\\.\\-]*": {
-              "$ref": "#/definitions/definingRequest"
-            }
-          }
-        }
-      }
-    }
-  },
-  "definitions": {
-    "definingRequest": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "dataSource",
-        "path"
-      ],
-      "properties": {
-        "dataSource": {
-          "description": "Represents reference to dataSource under sap.app",
-          "type": "string"
-        },
-        "path": {
-          "description": "Represents path to the title collection",
-          "type": "string"
-        },
-        "retrieveStreams": {
-          "description": "Represents indicator whether streams should be retrieved",
-          "type": "boolean",
-          "default": false
-        }
-      }
-    },
-    "dashboardLayoutVariantCardProperties": {
-      "required": [
-        "col",
-        "row",
-        "colSpan",
-        "rowSpan"
-      ],
-      "description": "Represents the card properties is a layout variant",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "col": {
-          "description": "Represents the grid column",
-          "type": "integer"
-        },
-        "row": {
-          "description": "Represents the grid row",
-          "type": "integer"
-        },
-        "colSpan": {
-          "description": "Represents the column span",
-          "type": "integer"
-        },
-        "rowSpan": {
-          "description": "Represents the row span",
-          "type": "integer"
-        },
-        "visible": {
-          "description": "Represents the visibility of the card",
-          "type": "boolean",
-          "default": true
-        }
-      }
-    },
-    "defaultSpanDef": {
-      "description": "Represents the card default grid size in columns and rows",
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "cols",
-            "rows"
-          ],
-          "properties": {
-            "cols": {
-              "description": "Represents the number of the number of grid columns",
-              "type": "integer"
-            },
-            "rows": {
-              "description": "Represents the number of the number of grid rows",
-              "type": "integer"
-            }
-          }
-        },
-        {
-          "type": "string",
-          "enum": [
-            "auto"
-          ]
-        }
-      ]
-    },
-    "tab_setting": {
-      "description": "Represents the tab specific properties - properties that are passed to a particular tab in a card",
-      "type": "object",
-      "additionalProperties": true,
-      "properties": {
-        "annotationPath": {
-          "description": "Represents the annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "selectionAnnotationPath": {
-          "description": "Represents the selection annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "chartAnnotationPath": {
-          "description": "Represents the chart annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "presentationAnnotationPath": {
-          "description": "Represents the presentation annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "dataPointAnnotationPath": {
-          "description": "Represents the data point annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "identificationAnnotationPath": {
-          "description": "Represents the identification annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "value": {
-          "description": "Represents the drop down value to be shown",
-          "type": "string"
-        }
-      }
-    },
-    "card_setting": {
-      "description": "Represents the card specific properties - properties that are passed to the card",
-      "type": "object",
-      "additionalProperties": true,
-      "properties": {
-        "category": {
-          "description": "Represents the category of the card- used in the card header",
-          "type": "string",
-          "pattern": "^\\{\\{[^\\W\\.\\-][\\w\\.\\-]*\\}\\}$"
-        },
-        "title": {
-          "description": "Represents language-dependent title of the card - used in the card header",
-          "type": "string",
-          "pattern": "^\\{\\{[^\\W\\.\\-][\\w\\.\\-]*\\}\\}$"
-        },
-        "subTitle": {
-          "description": "Represents language-dependent subtitle of the card - used in the card header",
-          "type": "string",
-          "pattern": "^\\{\\{[^\\W\\.\\-][\\w\\.\\-]*\\}\\}$"
-        },
-        "entitySet": {
-          "description": "Represents the entity set that will be displayed in this card",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9\\_]+$"
-        },
-        "staticContent": {
-          "description": "Represents the static content that will be displayed in this card",
-          "type": "array",
-          "items": {
-            "type": "object"
-          }
-        },
-        "listFlavor": {
-          "description": "Represents the flavor of the list to use in this card. The flavor can be bar chart, carousel or standard",
-          "type": "string",
-          "enum": [
-            "standard",
-            "bar",
-            "carousel"
-          ]
-        },
-        "listType": {
-          "description": "Represents the type of list to use for this card. The list can be extended to display more information or condensed to take up less space on the card",
-          "type": "string",
-          "enum": [
-            "extended",
-            "condensed"
-          ]
-        },
-        "sortBy": {
-          "description": "Represents the sort key for the entity set",
-          "type": "string"
-        },
-        "sortOrder": {
-          "description": "Represents the sort order for the entity set",
-          "type": "string",
-          "enum": [
-            "ascending",
-            "descending"
-          ]
-        },
-        "annotationPath": {
-          "description": "Represents the annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "selectionAnnotationPath": {
-          "description": "Represents the selection annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "chartAnnotationPath": {
-          "description": "Represents the chart annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "presentationAnnotationPath": {
-          "description": "Represents the presentation annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "dataPointAnnotationPath": {
-          "description": "Represents the data point annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "identificationAnnotationPath": {
-          "description": "Represents the identification annotation path",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        },
-        "ignoreSapText": {
-          "description": "Represents the flag to indicate priority of number formatting over sap text",
-          "type": "boolean",
-          "default": false
-        },
-        "defaultSpan": {
-          "$ref": "#/definitions/defaultSpanDef"
-        },
-        "requireAppAuthorization": {
-          "description": "Represents the cards for which authorization is required",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
-        }
-      }
-    },
-    "dashboardLayoutVariant": {
-      "description": "Represents the dashboard layout variant",
-      "type": "object",
-      "additionalProperties": false,
-      "patternProperties": {
-        "^[a-zA-Z0-9_\\.\\-]+$": {
-          "$ref": "#/definitions/dashboardLayoutVariantCardProperties"
-        }
-      }
-    },
-    "card": {
-      "description": "Represents the card attributes",
-      "type": "object",
-      "required": [
-        "template"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "sequencePos": {
-          "description": "Represents the position of the card in the sequence",
-          "type": "integer"
-        },
-        "model": {
-          "description": "Represents the model for the card",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@]*$"
-        },
-        "template": {
-          "description": "Represents the card component path to use for this card",
-          "type": "string",
-          "pattern": "^[a-zA-Z0-9\\.]+$"
-        },
-        "settings": {
-          "$ref": "#/definitions/card_setting"
-        },
-        "tabs": {
-          "description": "Represents the card with view switch control",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/definitions/tab_setting"
-          }
-        }
-      }
-    },
-    "component_setting_def": {
-      "description": "Represents the settings specific to one component",
-      "type": "object"
-    },
-    "navigation_def": {
-      "description": "Represents ...",
-      "type": "object",
-      "additionalProperties": false,
-      "minProperties": 1,
-      "properties": {
-        "display": {
-          "description": "Represents an action triggered by the user on UI: the navigation to display an object",
-          "$ref": "#/definitions/action_prop_def"
-        },
-        "create": {
-          "description": "Represents an action triggered by the user on UI: the navigation to create an object",
-          "$ref": "#/definitions/action_prop_def"
-        },
-        "edit": {
-          "description": "Represents an action triggered by the user on UI: the navigation to edit an object",
-          "$ref": "#/definitions/action_prop_def"
-        }
-      }
-    },
-    "component_def": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "name"
-      ],
-      "properties": {
-        "name": {
-          "description": "The name of the component",
-          "type": "string",
-          "pattern": "^([a-zA-Z][a-zA-Z0-9]{0,39})(\\.[a-zA-Z][a-zA-Z0-9]{0,39})*$"
-        },
-        "list": {
-          "description": "Switch to create a route for a list (aggregation) if true and routing for an entity if not set or false",
-          "type": "boolean"
-        },
-        "settings": {
-          "$ref": "#/definitions/component_setting_def"
-        }
-      }
-    },
-    "embeddedComponent": {
-      "type": "object",
-      "additionalProperties": false,
-      "patternProperties": {
-        "^[a-zA-Z0-9_\\.\\-\\:]+$": {
-          "allOf": [
-            {
-              "type": "object",
-              "required": [
+        "sap.app": {
+            "title": "JSON schema for SAP.APP Namespace",
+            "description": "Represents general application attributes",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
                 "id",
-                "title"
-              ],
-              "properties": {
+                "type",
+                "title",
+                "embeddedBy"
+            ],
+            "properties": {
+                "_version": {
+                    "description": "Application attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0",
+                        "1.3.0",
+                        "1.4.0"
+                    ]
+                },
+                "sourceTemplate": {
+                    "description": "Represents the template from which the app was generated",
+                    "type": "object",
+                    "required": [
+                        "id",
+                        "version"
+                    ],
+                    "properties": {
+                        "id": {
+                            "description": "Represents id of the template from which the app was generated ",
+                            "type": "string"
+                        },
+                        "version": {
+                            "description": "Represents the version of the template from which the app was generated",
+                            "type": "string"
+                        }
+                    }
+                },
                 "id": {
-                  "description": "Represents an unique id for the instance of the reuse component inside of the object page",
-                  "type": "string",
-                  "pattern": "^([A-Za-z_][\\-A-Za-z0-9_\\.\\:]*)$"
+                    "description": "Represents mandatory unique app identifier which must correspond to component 'id/namespace'",
+                    "$ref": "#/definitions/id_def"
+                },
+                "type": {
+                    "description": "Represents type of an application and can be application or component or library",
+                    "type": "string",
+                    "enum": [
+                        "application",
+                        "component",
+                        "library"
+                    ]
+                },
+                "i18n": {
+                    "description": "Represents path inside the app to the properties file containing text symbols for the Descriptor",
+                    "type": "string",
+                    "default": "i18n/i18n.properties"
+                },
+                "embeddedBy": {
+                    "description": "Represents relative path back to the manifest.json of an embedding component or library (mandatory for nested 'manifest.json')",
+                    "type": "string"
                 },
                 "title": {
-                  "description": "Represents the title for the content of the reuse component",
-                  "type": "string",
-                  "pattern": "^\\{\\{[^\\W][\\w\\.\\-]*\\}\\}$"
+                    "description": "Represents language-dependent mandatory title",
+                    "$ref": "#/definitions/i18n_key"
                 },
-                "binding": {
-                  "description": "Represents an optional element binding  for the ComponentContainer that hosts the reuse component",
-                  "type": "string"
+                "subTitle": {
+                    "description": "Represents language-dependent additional information to the title",
+                    "$ref": "#/definitions/i18n_key"
+                },
+                "description": {
+                    "description": "Represents language-dependent description",
+                    "$ref": "#/definitions/i18n_key"
+                },
+                "ach": {
+                    "description": "Represents application component hierarchy",
+                    "type": "string",
+                    "pattern": "^([a-zA-Z]{2,3})(\\-[a-zA-Z0-9]{1,6})*$"
+                },
+                "dataSources": {
+                    "description": "Represents used data sources with a unique key/alias",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[a-zA-Z0-9_\\.\\-]*$": {
+                            "$ref": "#/definitions/dataSource"
+                        }
+                    }
+                },
+                "cdsViews": {
+                    "description": "Represents array of directly used CDS views, which only to be added if directly used via INA protocol and not if used via OData service",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "resources": {
+                    "description": "Represents reference to a file (naming convention is resources.json) which contains list with all resources which the app needs",
+                    "type": "string",
+                    "enum": [
+                        "resources.json"
+                    ]
+                },
+                "openSourceComponents": {
+                    "description": "Represents a collection of directly used open source libs (not when used via UI5 capsulation)",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/openSource"
+                    }
+                },
+                "offline": {
+                    "description": "Represents indicator whether the app is running offline. Possible values are true or false (default)",
+                    "type": "boolean",
+                    "default": false
+                }
+            },
+            "definitions": {
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "sap.ui": {
+            "title": "JSON schema for SAP.UI Namespace",
+            "description": "Represents general ui attributes",
+            "type": "object",
+            "required": [
+                "technology",
+                "deviceTypes"
+            ],
+            "properties": {
+                "_version": {
+                    "description": "Represents UI attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0",
+                        "1.3.0",
+                        "1.4.0"
+                    ]
+                },
+                "technology": {
+                    "description": "Represents UI technology. The possible values are UI5 (default), WDA, NWBC and URL",
+                    "type": "string",
+                    "enum": [
+                        "UI5",
+                        "WDA",
+                        "NWBC",
+                        "GUI",
+                        "URL"
+                    ],
+                    "default": "UI5"
+                },
+                "deviceTypes": {
+                    "description": "Represents device types on which application is running. Supported device types are desktop, tablet and phone",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/deviceType"
+                        },
+                        {
+                            "required": [
+                                "desktop",
+                                "tablet",
+                                "phone"
+                            ]
+                        }
+                    ]
+                },
+                "supportedThemes": {
+                    "description": "Represents array of supported SAP themes such as sap_hcb, sap_bluecrystal",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "sap.ui5": {
+            "title": "JSON schema for SAP.UI5 Namespace",
+            "description": "Represents sapui5 attributes",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "dependencies",
+                "contentDensities"
+            ],
+            "properties": {
+                "_version": {
+                    "description": " Represents SAPUI5 attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0",
+                        "1.3.0"
+                    ]
+                },
+                "resources": {
+                    "description": "Represents paths to JavaScript/CSS resources that your app needs (app internal), formerly called '.includes'",
+                    "$ref": "#/definitions/resource"
+                },
+                "dependencies": {
+                    "description": "Represents external dependences such as libraries or components, that will be loaded by UI5 Core in the initialization phase of your Component and can be used after it",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "libs": {
+                            "description": "Represents the id (namespace) of the libraries that should be loaded by UI5 Core to be used in your component",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "patternProperties": {
+                                "^([a-z][a-z0-9]{0,39})(\\.[a-z][a-z0-9]{0,39})*$": {
+                                    "$ref": "#/definitions/lib"
+                                }
+                            }
+                        },
+                        "components": {
+                            "description": "Represents the id (namespace) of the components that should be loaded by UI5 Core to be used in your component",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "patternProperties": {
+                                "^([a-z_$][a-z0-9_$]{0,39}\\.)*([a-zA-Z_$][a-zA-Z0-9_$]{0,39})$": {
+                                    "$ref": "#/definitions/component"
+                                }
+                            }
+                        }
+                    }
+                },
+                "models": {
+                    "description": "Represents models which should be created/destroyed with the life-cycle of the component",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[a-zA-Z0-9_\\.\\-\\|\\@]*$": {
+                            "$ref": "#/definitions/model"
+                        }
+                    }
+                },
+                "resourceRoots": {
+                    "description": "Represents relative path to the resource. Only relative path allowed, no '../' ",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[a-zA-Z0-9_\\.\\-]*$": {
+                            "$ref": "#/definitions/resourceRoot"
+                        }
+                    }
+                },
+                "rootView": {
+                    "description": "Represents the name of the root view",
+                    "$ref": "#/definitions/rootView_def"
+                },
+                "handleValidation": {
+                    "description": "Represents the usage of validation handling by MessageManager for this component (enable/disable)",
+                    "type": "boolean",
+                    "default": false
+                },
+                "config": {
+                    "description": "Represents the static configuration for components",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "[\\s\\S]*": {
+                            "$ref": "#/definitions/config"
+                        }
+                    }
+                },
+                "routing": {
+                    "description": "Represents the configuration of routing",
+                    "type": "object",
+                    "properties": {
+                        "config": {
+                            "description": "Represents the default properties defined for route and target",
+                            "allOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "routerClass": {
+                                            "description": "Represents the router class",
+                                            "type": "string"
+                                        },
+                                        "async": {
+                                            "description": "Indicates whether the Views in routing are loaded asyncly",
+                                            "type": "boolean",
+                                            "default": false
+                                        },
+                                        "bypassed": {
+                                            "description": "Represents information about targets to display when no route is matched",
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "required": [
+                                                "target"
+                                            ],
+                                            "properties": {
+                                                "target": {
+                                                    "description": "Represents one or multiple names of targets that are displayed when no route is matched",
+                                                    "$ref": "#/definitions/arrayOrString"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                {
+                                    "$ref": "#/definitions/target"
+                                }
+                            ]
+                        },
+                        "routes": {
+                            "oneOf": [
+                                {
+                                    "description": "Represents the definition of routes by providing an array with elements which contain the configuration for each route",
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/definitions/route"
+                                    }
+                                },
+                                {
+                                    "description": "Represents the definition of routes by providing an object with the route's name as the key and other route options in an object as the value",
+                                    "type": "object",
+                                    "patternProperties": {
+                                        "[\\s\\S]*": {
+                                            "$ref": "#/definitions/routeWithoutName"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        "targets": {
+                            "description": "Represents the definition of targets",
+                            "type": "object",
+                            "patternProperties": {
+                                "[\\s\\S]*": {
+                                    "allOf": [
+                                        {
+                                            "$ref": "#/definitions/target"
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "viewName"
+                                            ],
+                                            "properties": {
+                                                "viewName": {
+                                                    "description": "Represents the name of a view that will be created",
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "viewID": {
+                                                    "description": "Represents the id of the created view",
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "extends": {
+                    "description": "Represents the extension of an additional component",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "component": {
+                            "description": "Represents the component name",
+                            "$ref": "#/definitions/id_def"
+                        },
+                        "minVersion": {
+                            "description": "Represents minimal version of the component",
+                            "$ref": "#/definitions/version"
+                        },
+                        "extensions": {
+                            "description": "Represents extensions of the component",
+                            "type": "object"
+                        }
+                    }
+                },
+                "contentDensities": {
+                    "description": "Represents object with content density modes the app is supporting. Supported density modes are 'cozy' and 'compact'",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "compact",
+                        "cozy"
+                    ],
+                    "properties": {
+                        "compact": {
+                            "description": "Represents indicator whether compact mode is supported",
+                            "type": "boolean"
+                        },
+                        "cozy": {
+                            "description": "Represents indicator whether cozy mode is supported",
+                            "type": "boolean"
+                        }
+                    }
+                },
+                "componentName": {
+                    "description": "Represents a name of the UI5 component",
+                    "type": "string",
+                    "pattern": "^([a-z_$][a-z0-9_$]{0,39}\\.)*([a-zA-Z_$][a-zA-Z0-9_$]{0,39})$"
+                },
+                "autoPrefixId": {
+                    "description": "Enables the auto prefixing of IDs of ManagedObjects (e.g. Controls) which are created in context of the Component (e.g. createContent invocation)",
+                    "type": "boolean"
+                }
+            },
+            "definitions": {
+                "deviceType": {
+                    "type": "object",
+                    "description": "Represents device types on which the app is running",
+                    "additionalProperties": false,
+                    "properties": {
+                        "desktop": {
+                            "description": "Represents indicator whether desktop device is supported, default true",
+                            "type": "boolean"
+                        },
+                        "tablet": {
+                            "description": "Represents indicator whether tablet device is supported, default true",
+                            "type": "boolean"
+                        },
+                        "phone": {
+                            "description": "Represents indicator whether phone device is supported, default true",
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
+        },
+        "sap.platform.abap": {
+            "title": "JSON schema for SAP.PLATFORM.ABAP Namespace",
+            "description": "Represents ABAP platform specific attributes",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0"
+                    ]
+                },
+                "uri": {
+                    "description": "Represents the uri of the app in the ABAP system",
+                    "type": "string"
+                },
+                "uriNwbc": {
+                    "description": "Represents the alternative uri of the app in the ABAP system for starting the application",
+                    "type": "string"
+                }
+            }
+        },
+        "sap.platform.hcp": {
+            "title": "JSON schema for SAP.PLATFORM.HCP Namespace",
+            "description": "Represents HANA Cloud Platform platform specific attributes",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0",
+                        "1.3.0"
+                    ]
+                },
+                "uri": {
+                    "description": "Represents the uri of the app in the HANA Cloud Platform",
+                    "type": "string"
+                },
+                "uriNwbc": {
+                    "description": "Represents the alternative uri of the app in the ABAP system for starting the application",
+                    "type": "string"
+                },
+                "providerAccount": {
+                    "description": "Represents the provider account of the HTML5 application",
+                    "type": "string"
+                },
+                "appName": {
+                    "description": "Represents the HTML5 application name",
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]{0,29}$"
+                },
+                "appVersion": {
+                    "description": "Represents the version of the HTML5 application",
+                    "type": "string"
+                },
+                "multiVersionApp": {
+                    "description": "Indicates that HCP application is multi-version enabled",
+                    "type": "boolean"
+                }
+            }
+        },
+        "sap.fiori": {
+            "title": "JSON schema for SAP.FIORI Namespace",
+            "description": "Represents SAP Fiori  specific attributes",
+            "type": "object",
+            "required": [
+                "registrationIds",
+                "archeType"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0"
+                    ]
+                },
+                "registrationIds": {
+                    "description": "Represents array of registration ids, i.e. for Fiori apps fiori id(s)",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "archeType": {
+                    "description": "Represents architecture type of an application. The supported types are transactional or analytical or factsheet or reusecomponent or fpmwebdynpro or designstudio",
+                    "type": "string",
+                    "enum": [
+                        "transactional",
+                        "analytical",
+                        "factsheet",
+                        "reusecomponent",
+                        "fpmwebdynpro",
+                        "designstudio"
+                    ]
+                }
+            }
+        },
+        "sap.ui.generic.app": {
+            "title": "JSON schema for SAP.UI.GENERIC.APP Namespace",
+            "description": "Represents GENERIC APP specific attributes",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0"
+                    ]
                 },
                 "settings": {
-                  "description": "Represents a map to populate the API of the reuse component",
-                  "type": "object"
-                }
-              }
-            },
-            {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "required": [
-                    "componentName"
-                  ],
-                  "properties": {
-                    "componentName": {
-                      "description": "Represents the name of the reuse component ",
-                      "type": "string",
-                      "pattern": "^([a-zA-Z][a-zA-Z0-9]{0,39})(\\.[a-zA-Z][a-zA-Z0-9]{0,39})*$"
+                    "description": "Represents global settings for the application controller",
+                    "$ref": "#/definitions/setting_def"
+                },
+                "pages": {
+                    "description": "Represents one ore more pages of an application. UI5 routing is created from the definitions in this section",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/page"
                     }
-                  }
+                }
+            }
+        },
+        "sap.flp": {
+            "title": "JSON schema for SAP.FLP Namespace",
+            "description": "Represents FLP specific attributes",
+            "type": "object",
+            "required": [
+                "type",
+                "config"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0"
+                    ]
+                },
+                "tileSize": {
+                    "description": "Represents size of the tile",
+                    "type": "string",
+                    "enum": [
+                        "1x1",
+                        "1x2"
+                    ]
+                },
+                "type": {
+                    "description": "Represents the type of FLP entry. It must be 'application' or 'tile' or 'plugin'",
+                    "type": "string",
+                    "enum": [
+                        "application",
+                        "tile",
+                        "plugin"
+                    ]
+                },
+                "config": {
+                    "description": "Represents configuration parameters of the FLP entry",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[a-zA-Z0-9\\_\\.\\-]*$": {
+                            "description": "Represents the configuration key and values",
+                            "type": "object"
+                        }
+                    }
+                }
+            }
+        },
+        "sap.ovp": {
+            "title": "JSON schema for SAP.OVP Namespace",
+            "description": "Represents OVP specific attributes",
+            "type": "object",
+            "required": [
+                "cards"
+            ],
+            "dependencies": {
+                "globalFilterModel": [
+                    "globalFilterEntityType"
+                ],
+                "globalFilterEntityType": [
+                    "globalFilterModel"
+                ]
+            },
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0"
+                    ]
+                },
+                "globalFilterModel": {
+                    "description": "Represents the name of global filter OData model, which  contains entities definition that are relevant for global filters",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@]*$"
+                },
+                "globalFilterEntityType": {
+                    "description": "Represents the entity to use as global filter in the smart filter bar control",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@]*$"
+                },
+                "containerLayout": {
+                    "description": "Represents the layout of the card container",
+                    "type": "string",
+                    "default": "easyScan",
+                    "enum": [
+                        "easyScan",
+                        "dashboard"
+                    ]
+                },
+                "cards": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[a-zA-Z0-9_\\.\\-]+$": {
+                            "$ref": "#/definitions/card"
+                        }
+                    }
+                },
+                "dashboardLayout": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^cols_[0-9]+$": {
+                            "$ref": "#/definitions/dashboardLayoutVariant"
+                        }
+                    }
+                }
+            }
+        },
+        "sap.wda": {
+            "title": "JSON schema for SAP.WDA Namespace",
+            "description": "Represents WDA specific attributes",
+            "type": "object",
+            "required": [
+                "applicationId"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0"
+                    ]
+                },
+                "applicationId": {
+                    "description": "Represents ID of an application",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9\\/\\_]{1,30}$"
+                },
+                "configId": {
+                    "description": "Represents ID of an application configuration",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9\\/\\_]{1,32}$"
+                },
+                "flavorId": {
+                    "description": "Represents SAP Screen Personas Flavor ID",
+                    "type": "string",
+                    "pattern": "^[A-F0-9]{1,32}$"
+                }
+            }
+        },
+        "sap.apf": {
+            "title": "JSON schema for SAP.APF Namespace",
+            "description": "Represents APF specific attributes",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0"
+                    ]
+                },
+                "activateFilterReduction": {
+                    "description": "Represents a switch to activate filter reduction so that filters in OData requests can be represented as ABAP select options",
+                    "type": "boolean",
+                    "default": false
+                },
+                "activateLrep": {
+                    "description": "Represents a switch to activate LREP as the persistence for configurations and texts",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "sap.cloud.portal": {
+            "title": "JSON schema for SAP.CLOUD.PORTAL Namespace",
+            "description": "Represents Cloud Portal specific attributes",
+            "type": "object"
+        },
+        "sap.gui": {
+            "title": "JSON schema for SAP.GUI Namespace",
+            "description": "Represents GUI specific attributes",
+            "type": "object",
+            "required": [
+                "transaction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0",
+                        "1.2.0"
+                    ]
+                },
+                "transaction": {
+                    "description": "Represents transaction of an application",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9\\/\\_]{1,20}$"
+                },
+                "flavorId": {
+                    "description": "Represents SAP Screen Personas Flavor ID",
+                    "type": "string",
+                    "pattern": "^[A-F0-9]{1,32}$"
+                }
+            }
+        },
+        "sap.ui.smartbusiness.app": {
+            "title": "JSON schema for SAP.UI.SMARTBUSINESS.APP Namespace",
+            "description": "Represents specific attributes for Smart Business  ",
+            "type": "object"
+        },
+        "sap.mobile": {
+            "title": "JSON schema for SAP.MOBILE Namespace",
+            "description": "Represents mobile specific attributes",
+            "type": "object",
+            "required": [
+                "definingRequests"
+            ],
+            "properties": {
+                "_version": {
+                    "description": "Represents attributes format version. It is managed by namespace owner",
+                    "type": "string",
+                    "enum": [
+                        "1.1.0"
+                    ]
+                },
+                "definingRequests": {
+                    "description": "Represents mobile specific attributes",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "patternProperties": {
+                        "^[a-zA-Z0-9_\\.\\-]*": {
+                            "$ref": "#/definitions/definingRequest"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "definingRequest": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "dataSource",
+                "path"
+            ],
+            "properties": {
+                "dataSource": {
+                    "description": "Represents reference to dataSource under sap.app",
+                    "type": "string"
+                },
+                "path": {
+                    "description": "Represents path to the title collection",
+                    "type": "string"
+                },
+                "retrieveStreams": {
+                    "description": "Represents indicator whether streams should be retrieved",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "dashboardLayoutVariantCardProperties": {
+            "required": [
+                "col",
+                "row",
+                "colSpan",
+                "rowSpan"
+            ],
+            "description": "Represents the card properties is a layout variant",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "col": {
+                    "description": "Represents the grid column",
+                    "type": "integer"
+                },
+                "row": {
+                    "description": "Represents the grid row",
+                    "type": "integer"
+                },
+                "colSpan": {
+                    "description": "Represents the column span",
+                    "type": "integer"
+                },
+                "rowSpan": {
+                    "description": "Represents the row span",
+                    "type": "integer"
+                },
+                "visible": {
+                    "description": "Represents the visibility of the card",
+                    "type": "boolean",
+                    "default": true
+                }
+            }
+        },
+        "defaultSpanDef": {
+            "description": "Represents the card default grid size in columns and rows",
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "cols",
+                        "rows"
+                    ],
+                    "properties": {
+                        "cols": {
+                            "description": "Represents the number of the number of grid columns",
+                            "type": "integer"
+                        },
+                        "rows": {
+                            "description": "Represents the number of the number of grid rows",
+                            "type": "integer"
+                        }
+                    }
                 },
                 {
-                  "type": "object",
-                  "required": [
-                    "embeddedComponents"
-                  ],
-                  "properties": {
-                    "embeddedComponents": {
-                      "$ref": "#/definitions/embeddedComponent"
-                    }
-                  }
+                    "type": "string",
+                    "enum": [
+                        "auto"
+                    ]
                 }
-              ]
+            ]
+        },
+        "tab_setting": {
+            "description": "Represents the tab specific properties - properties that are passed to a particular tab in a card",
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+                "annotationPath": {
+                    "description": "Represents the annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "selectionAnnotationPath": {
+                    "description": "Represents the selection annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "chartAnnotationPath": {
+                    "description": "Represents the chart annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "presentationAnnotationPath": {
+                    "description": "Represents the presentation annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "dataPointAnnotationPath": {
+                    "description": "Represents the data point annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "identificationAnnotationPath": {
+                    "description": "Represents the identification annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "value": {
+                    "description": "Represents the drop down value to be shown",
+                    "type": "string"
+                }
             }
-          ]
-        }
-      }
-    },
-    "action_prop_def": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "path",
-        "target"
-      ],
-      "properties": {
-        "path": {
-          "description": "Represents the path in the manifest to the target to which the navigation is bound",
-          "type": "string"
         },
-        "target": {
-          "description": "Represents the pointer to a semantic object",
-          "type": "string"
-        }
-      }
-    },
-    "page": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "entitySet",
-        "component"
-      ],
-      "properties": {
-        "navigationProperty": {
-          "description": "Represents the navigation property that leads to this page. The navigation links of the previous page (the page that calls this one) are determined through this property ",
-          "type": "string"
-        },
-        "entitySet": {
-          "description": "Represents the entity set that defines either the aggregation or the root object of the component",
-          "type": "string"
-        },
-        "component": {
-          "description": "Represents the component and its settings that makes the page",
-          "$ref": "#/definitions/component_def"
-        },
-        "navigation": {
-          "description": "Represents the different navigation targets",
-          "$ref": "#/definitions/navigation_def"
-        },
-        "embeddedComponents": {
-          "description": "Represent reuse components that should be appended at the end of the template component",
-          "$ref": "#/definitions/embeddedComponent"
-        },
-        "pages": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/page"
-          }
-        }
-      }
-    },
-    "setting_def": {
-      "description": "Represents global settings for the application controller",
-      "type": "object"
-    },
-    "ui5setting": {
-      "type": "object",
-      "additionalProperties": true,
-      "properties": {
-        "defaultBindingMode": {
-          "description": "Represents default binding mode and must be a string value from sap.ui.model.BindingMode. Possible values: Default, OneTime, OneWay, TwoWay",
-          "type": "string",
-          "default": "Default",
-          "enum": [
-            "Default",
-            "OneTime",
-            "OneWay",
-            "TwoWay"
-          ]
-        }
-      }
-    },
-    "version": {
-      "type": "string"
-    },
-    "id_def_0": {
-      "type": "string"
-    },
-    "routeWithoutName": {
-      "description": "Represents the definition of route without the option 'name'. This is used when routes are defined in an object.",
-      "type": "object",
-      "properties": {
-        "pattern": {
-          "description": "Represents the url pattern that the route is matched against",
-          "type": "string"
-        },
-        "greedy": {
-          "description": "Whether the route should be matched when another route is already matched",
-          "type": "boolean"
-        },
-        "target": {
-          "description": "Represents one or multiple names of targets which are displayed when the route is matched",
-          "$ref": "#/definitions/arrayOrString"
-        }
-      }
-    },
-    "route": {
-      "description": "Represents the definition of each route",
-      "allOf": [
-        {
-          "$ref": "#/definitions/routeWithoutName"
-        },
-        {
-          "type": "object",
-          "required": [
-            "name"
-          ],
-          "properties": {
-            "name": {
-              "description": "Represents the name of the route",
-              "type": "string"
+        "card_setting": {
+            "description": "Represents the card specific properties - properties that are passed to the card",
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+                "category": {
+                    "description": "Represents the category of the card- used in the card header",
+                    "type": "string",
+                    "pattern": "^\\{\\{[^\\W\\.\\-][\\w\\.\\-]*\\}\\}$"
+                },
+                "title": {
+                    "description": "Represents language-dependent title of the card - used in the card header",
+                    "type": "string",
+                    "pattern": "^\\{\\{[^\\W\\.\\-][\\w\\.\\-]*\\}\\}$"
+                },
+                "subTitle": {
+                    "description": "Represents language-dependent subtitle of the card - used in the card header",
+                    "type": "string",
+                    "pattern": "^\\{\\{[^\\W\\.\\-][\\w\\.\\-]*\\}\\}$"
+                },
+                "entitySet": {
+                    "description": "Represents the entity set that will be displayed in this card",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9\\_]+$"
+                },
+                "staticContent": {
+                    "description": "Represents the static content that will be displayed in this card",
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "listFlavor": {
+                    "description": "Represents the flavor of the list to use in this card. The flavor can be bar chart, carousel or standard",
+                    "type": "string",
+                    "enum": [
+                        "standard",
+                        "bar",
+                        "carousel"
+                    ]
+                },
+                "listType": {
+                    "description": "Represents the type of list to use for this card. The list can be extended to display more information or condensed to take up less space on the card",
+                    "type": "string",
+                    "enum": [
+                        "extended",
+                        "condensed"
+                    ]
+                },
+                "sortBy": {
+                    "description": "Represents the sort key for the entity set",
+                    "type": "string"
+                },
+                "sortOrder": {
+                    "description": "Represents the sort order for the entity set",
+                    "type": "string",
+                    "enum": [
+                        "ascending",
+                        "descending"
+                    ]
+                },
+                "annotationPath": {
+                    "description": "Represents the annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "selectionAnnotationPath": {
+                    "description": "Represents the selection annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "chartAnnotationPath": {
+                    "description": "Represents the chart annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "presentationAnnotationPath": {
+                    "description": "Represents the presentation annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "dataPointAnnotationPath": {
+                    "description": "Represents the data point annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "identificationAnnotationPath": {
+                    "description": "Represents the identification annotation path",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                },
+                "ignoreSapText": {
+                    "description": "Represents the flag to indicate priority of number formatting over sap text",
+                    "type": "boolean",
+                    "default": false
+                },
+                "defaultSpan": {
+                    "$ref": "#/definitions/defaultSpanDef"
+                },
+                "requireAppAuthorization": {
+                    "description": "Represents the cards for which authorization is required",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@\\#]*$"
+                }
             }
-          }
-        }
-      ]
-    },
-    "target": {
-      "description": "Represents the definition of each target",
-      "type": "object",
-      "properties": {
-        "viewType": {
-          "description": "Represents the type of view that is going to be created",
-          "type": "string",
-          "enum": [
-            "XML",
-            "JSON",
-            "JS",
-            "HTML",
-            "Template"
-          ]
         },
-        "viewPath": {
-          "description": "Represents a prefix that is prepended in front of the viewName",
-          "type": "string"
-        },
-        "targetParent": {
-          "description": "Represents the id of the view that contains the control specified by the 'controlId'",
-          "type": "string"
-        },
-        "controlId": {
-          "description": "Represents the id of the control where you want to place the view created by the target",
-          "type": "string"
-        },
-        "controlAggregation": {
-          "description": "Represents the name of an aggregation of the controlId that contains the views",
-          "type": "string"
-        },
-        "clearControlAggregation": {
-          "description": "Whether the aggregation of the control should be cleared before adding the view",
-          "type": "boolean"
-        },
-        "parent": {
-          "description": "Represents the name of another target which will also be displayed once this target is displayed",
-          "type": "string"
-        },
-        "viewLevel": {
-          "description": "Represents the level of the current view which is used to define the transition direction when navigate to this view",
-          "type": "number",
-          "multipleOf": 1
-        },
-        "transition": {
-          "description": "Represents the type of transition when navigating from previous view to this view",
-          "anyOf": [
-            {
-              "type": "string",
-              "default": "slide"
-            },
-            {
-              "type": "string",
-              "enum": [
-                "slide",
-                "flip",
-                "fade",
-                "show"
-              ]
+        "dashboardLayoutVariant": {
+            "description": "Represents the dashboard layout variant",
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+                "^[a-zA-Z0-9_\\.\\-]+$": {
+                    "$ref": "#/definitions/dashboardLayoutVariantCardProperties"
+                }
             }
-          ]
         },
-        "transitionParameters": {
-          "description": "Represents the transition parameters that are passed to the event handlers",
-          "type": "object"
-        }
-      }
-    },
-    "arrayOrString": {
-      "oneOf": [
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        {
-          "type": "string"
-        }
-      ]
-    },
-    "config": {
-      "oneOf": [
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        {
-          "type": "string"
-        },
-        {
-          "type": "boolean"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "object"
-        }
-      ]
-    },
-    "rootView_def": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "object",
-          "required": [
-            "viewName"
-          ],
-          "additionalProperties": true,
-          "properties": {
-            "viewName": {
-              "description": "Represents the name of the view",
-              "type": "string"
-            },
-            "type": {
-              "description": "Represents the type of the view. Possible Values: XML, JSON, JS, HTML, Template",
-              "type": "string",
-              "enum": [
-                "XML",
-                "JSON",
-                "JS",
-                "HTML",
-                "Template"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    "resourceRoot": {
-      "type": "string",
-      "pattern": "^((\\.(?!\\.)\\/)?\\w+\\/?)+$"
-    },
-    "model": {
-      "description": "Represents sapui5 model name",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "type": {
-          "description": "Represents model class name",
-          "type": "string"
-        },
-        "dataSource": {
-          "description": "Represents string of key/alias from sap.app dataSources to reference an existing data source",
-          "type": "string"
-        },
-        "uri": {
-          "description": "Represents URI for the model",
-          "type": "string"
-        },
-        "preload": {
-          "description": "Indicates that the model will be immediately created after the manifest is loaded by Component Factory and before the Component instance is created",
-          "type": "boolean",
-          "default": false
-        },
-        "settings": {
-          "$ref": "#/definitions/ui5setting"
-        }
-      }
-    },
-    "component": {
-      "description": "Represents sapui5 component name",
-      "type": "object",
-      "properties": {
-        "minVersion": {
-          "description": "Represents minimal version of ui5 component",
-          "$ref": "#/definitions/version"
-        },
-        "lazy": {
-          "description": "Represents ...",
-          "type": "boolean",
-          "default": false
-        }
-      }
-    },
-    "lib": {
-      "description": "Represents sapui5 library name",
-      "type": "object",
-      "properties": {
-        "minVersion": {
-          "description": "Represents minimal version of ui5 library",
-          "$ref": "#/definitions/version"
-        },
-        "lazy": {
-          "description": "Represents ...",
-          "type": "boolean",
-          "default": false
-        }
-      }
-    },
-    "resource": {
-      "type": "object",
-      "properties": {
-        "js": {
-          "type": "array",
-          "items": {
+        "card": {
+            "description": "Represents the card attributes",
             "type": "object",
             "required": [
-              "uri"
+                "template"
             ],
+            "additionalProperties": false,
             "properties": {
-              "uri": {
-                "type": "string"
-              }
+                "sequencePos": {
+                    "description": "Represents the position of the card in the sequence",
+                    "type": "integer"
+                },
+                "model": {
+                    "description": "Represents the model for the card",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_\\.\\-\\|\\@]*$"
+                },
+                "template": {
+                    "description": "Represents the card component path to use for this card",
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9\\.]+$"
+                },
+                "settings": {
+                    "$ref": "#/definitions/card_setting"
+                },
+                "tabs": {
+                    "description": "Represents the card with view switch control",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/definitions/tab_setting"
+                    }
+                }
             }
-          }
         },
-        "css": {
-          "type": "array",
-          "items": {
+        "component_setting_def": {
+            "description": "Represents the settings specific to one component",
+            "type": "object"
+        },
+        "navigation_def": {
+            "description": "Represents ...",
             "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+                "display": {
+                    "description": "Represents an action triggered by the user on UI: the navigation to display an object",
+                    "$ref": "#/definitions/action_prop_def"
+                },
+                "create": {
+                    "description": "Represents an action triggered by the user on UI: the navigation to create an object",
+                    "$ref": "#/definitions/action_prop_def"
+                },
+                "edit": {
+                    "description": "Represents an action triggered by the user on UI: the navigation to edit an object",
+                    "$ref": "#/definitions/action_prop_def"
+                }
+            }
+        },
+        "component_def": {
+            "type": "object",
+            "additionalProperties": false,
             "required": [
-              "uri"
+                "name"
             ],
             "properties": {
-              "uri": {
-                "type": "string"
-              },
-              "id": {
-                "type": "string"
-              }
+                "name": {
+                    "description": "The name of the component",
+                    "type": "string",
+                    "pattern": "^([a-zA-Z][a-zA-Z0-9]{0,39})(\\.[a-zA-Z][a-zA-Z0-9]{0,39})*$"
+                },
+                "list": {
+                    "description": "Switch to create a route for a list (aggregation) if true and routing for an entity if not set or false",
+                    "type": "boolean"
+                },
+                "settings": {
+                    "$ref": "#/definitions/component_setting_def"
+                }
             }
-          }
-        }
-      }
-    },
-    "deviceType": {
-      "type": "object",
-      "description": "Represents device types on which the app is running",
-      "additionalProperties": false,
-      "properties": {
-        "desktop": {
-          "description": "Represents indicator whether desktop device is supported, default true",
-          "type": "boolean"
         },
-        "tablet": {
-          "description": "Represents indicator whether tablet device is supported, default true",
-          "type": "boolean"
+        "embeddedComponent": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+                "^[a-zA-Z0-9_\\.\\-\\:]+$": {
+                    "allOf": [
+                        {
+                            "type": "object",
+                            "required": [
+                                "id",
+                                "title"
+                            ],
+                            "properties": {
+                                "id": {
+                                    "description": "Represents an unique id for the instance of the reuse component inside of the object page",
+                                    "type": "string",
+                                    "pattern": "^([A-Za-z_][\\-A-Za-z0-9_\\.\\:]*)$"
+                                },
+                                "title": {
+                                    "description": "Represents the title for the content of the reuse component",
+                                    "type": "string",
+                                    "pattern": "^\\{\\{[^\\W][\\w\\.\\-]*\\}\\}$"
+                                },
+                                "binding": {
+                                    "description": "Represents an optional element binding  for the ComponentContainer that hosts the reuse component",
+                                    "type": "string"
+                                },
+                                "settings": {
+                                    "description": "Represents a map to populate the API of the reuse component",
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "required": [
+                                        "componentName"
+                                    ],
+                                    "properties": {
+                                        "componentName": {
+                                            "description": "Represents the name of the reuse component ",
+                                            "type": "string",
+                                            "pattern": "^([a-zA-Z][a-zA-Z0-9]{0,39})(\\.[a-zA-Z][a-zA-Z0-9]{0,39})*$"
+                                        }
+                                    }
+                                },
+                                {
+                                    "type": "object",
+                                    "required": [
+                                        "embeddedComponents"
+                                    ],
+                                    "properties": {
+                                        "embeddedComponents": {
+                                            "$ref": "#/definitions/embeddedComponent"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
         },
-        "phone": {
-          "description": "Represents indicator whether phone device is supported, default true",
-          "type": "boolean"
-        }
-      }
-    },
-    "setting": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "odataVersion": {
-          "description": "Represents version of OData: 2.0 is default",
-          "type": "string",
-          "enum": [
-            "2.0",
-            "4.0"
-          ]
+        "action_prop_def": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "path",
+                "target"
+            ],
+            "properties": {
+                "path": {
+                    "description": "Represents the path in the manifest to the target to which the navigation is bound",
+                    "type": "string"
+                },
+                "target": {
+                    "description": "Represents the pointer to a semantic object",
+                    "type": "string"
+                }
+            }
         },
-        "localUri": {
-          "description": "Represents path to local meta data document or annotation uri",
-          "type": "string"
+        "page": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "entitySet",
+                "component"
+            ],
+            "properties": {
+                "navigationProperty": {
+                    "description": "Represents the navigation property that leads to this page. The navigation links of the previous page (the page that calls this one) are determined through this property ",
+                    "type": "string"
+                },
+                "entitySet": {
+                    "description": "Represents the entity set that defines either the aggregation or the root object of the component",
+                    "type": "string"
+                },
+                "component": {
+                    "description": "Represents the component and its settings that makes the page",
+                    "$ref": "#/definitions/component_def"
+                },
+                "navigation": {
+                    "description": "Represents the different navigation targets",
+                    "$ref": "#/definitions/navigation_def"
+                },
+                "embeddedComponents": {
+                    "description": "Represent reuse components that should be appended at the end of the template component",
+                    "$ref": "#/definitions/embeddedComponent"
+                },
+                "pages": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/page"
+                    }
+                }
+            }
         },
-        "annotations": {
-          "description": "Represents  array of annotation which references an existing data source of type ODataAnnotation",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "openSource": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "name"
-      ],
-      "properties": {
-        "name": {
-          "description": "Represents a name of the open source as appears on the web",
-          "type": "string"
+        "setting_def": {
+            "description": "Represents global settings for the application controller",
+            "type": "object"
+        },
+        "ui5setting": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+                "defaultBindingMode": {
+                    "description": "Represents default binding mode and must be a string value from sap.ui.model.BindingMode. Possible values: Default, OneTime, OneWay, TwoWay",
+                    "type": "string",
+                    "default": "Default",
+                    "enum": [
+                        "Default",
+                        "OneTime",
+                        "OneWay",
+                        "TwoWay"
+                    ]
+                }
+            }
         },
         "version": {
-          "description": "Represents a version of the open source (if part of app, version must be specified, if part of UI5 dist layer, version is empty)",
-          "type": "string"
+            "type": "string"
         },
-        "packagedWithMySelf": {
-          "description": "Indicates, whether it is part of the app or not",
-          "type": "boolean"
+        "id_def_0": {
+            "type": "string"
+        },
+        "routeWithoutName": {
+            "description": "Represents the definition of route without the option 'name'. This is used when routes are defined in an object.",
+            "type": "object",
+            "properties": {
+                "pattern": {
+                    "description": "Represents the url pattern that the route is matched against",
+                    "type": "string"
+                },
+                "greedy": {
+                    "description": "Whether the route should be matched when another route is already matched",
+                    "type": "boolean"
+                },
+                "target": {
+                    "description": "Represents one or multiple names of targets which are displayed when the route is matched",
+                    "$ref": "#/definitions/arrayOrString"
+                }
+            }
+        },
+        "route": {
+            "description": "Represents the definition of each route",
+            "allOf": [
+                {
+                    "$ref": "#/definitions/routeWithoutName"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "name"
+                    ],
+                    "properties": {
+                        "name": {
+                            "description": "Represents the name of the route",
+                            "type": "string"
+                        }
+                    }
+                }
+            ]
+        },
+        "target": {
+            "description": "Represents the definition of each target",
+            "type": "object",
+            "properties": {
+                "viewType": {
+                    "description": "Represents the type of view that is going to be created",
+                    "type": "string",
+                    "enum": [
+                        "XML",
+                        "JSON",
+                        "JS",
+                        "HTML",
+                        "Template"
+                    ]
+                },
+                "viewPath": {
+                    "description": "Represents a prefix that is prepended in front of the viewName",
+                    "type": "string"
+                },
+                "targetParent": {
+                    "description": "Represents the id of the view that contains the control specified by the 'controlId'",
+                    "type": "string"
+                },
+                "controlId": {
+                    "description": "Represents the id of the control where you want to place the view created by the target",
+                    "type": "string"
+                },
+                "controlAggregation": {
+                    "description": "Represents the name of an aggregation of the controlId that contains the views",
+                    "type": "string"
+                },
+                "clearControlAggregation": {
+                    "description": "Whether the aggregation of the control should be cleared before adding the view",
+                    "type": "boolean"
+                },
+                "parent": {
+                    "description": "Represents the name of another target which will also be displayed once this target is displayed",
+                    "type": "string"
+                },
+                "viewLevel": {
+                    "description": "Represents the level of the current view which is used to define the transition direction when navigate to this view",
+                    "type": "number",
+                    "multipleOf": 1
+                },
+                "transition": {
+                    "description": "Represents the type of transition when navigating from previous view to this view",
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "default": "slide"
+                        },
+                        {
+                            "type": "string",
+                            "enum": [
+                                "slide",
+                                "flip",
+                                "fade",
+                                "show"
+                            ]
+                        }
+                    ]
+                },
+                "transitionParameters": {
+                    "description": "Represents the transition parameters that are passed to the event handlers",
+                    "type": "object"
+                }
+            }
+        },
+        "arrayOrString": {
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "type": "string"
+                }
+            ]
+        },
+        "config": {
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "boolean"
+                },
+                {
+                    "type": "number"
+                },
+                {
+                    "type": "object"
+                }
+            ]
+        },
+        "rootView_def": {
+            "oneOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "viewName"
+                    ],
+                    "additionalProperties": true,
+                    "properties": {
+                        "viewName": {
+                            "description": "Represents the name of the view",
+                            "type": "string"
+                        },
+                        "type": {
+                            "description": "Represents the type of the view. Possible Values: XML, JSON, JS, HTML, Template",
+                            "type": "string",
+                            "enum": [
+                                "XML",
+                                "JSON",
+                                "JS",
+                                "HTML",
+                                "Template"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "resourceRoot": {
+            "type": "string",
+            "pattern": "^((\\.(?!\\.)\\/)?\\w+\\/?)+$"
+        },
+        "model": {
+            "description": "Represents sapui5 model name",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "type": {
+                    "description": "Represents model class name",
+                    "type": "string"
+                },
+                "dataSource": {
+                    "description": "Represents string of key/alias from sap.app dataSources to reference an existing data source",
+                    "type": "string"
+                },
+                "uri": {
+                    "description": "Represents URI for the model",
+                    "type": "string"
+                },
+                "preload": {
+                    "description": "Indicates that the model will be immediately created after the manifest is loaded by Component Factory and before the Component instance is created",
+                    "type": "boolean",
+                    "default": false
+                },
+                "settings": {
+                    "$ref": "#/definitions/ui5setting"
+                }
+            }
+        },
+        "component": {
+            "description": "Represents sapui5 component name",
+            "type": "object",
+            "properties": {
+                "minVersion": {
+                    "description": "Represents minimal version of ui5 component",
+                    "$ref": "#/definitions/version"
+                },
+                "lazy": {
+                    "description": "Represents ...",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "lib": {
+            "description": "Represents sapui5 library name",
+            "type": "object",
+            "properties": {
+                "minVersion": {
+                    "description": "Represents minimal version of ui5 library",
+                    "$ref": "#/definitions/version"
+                },
+                "lazy": {
+                    "description": "Represents ...",
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "resource": {
+            "type": "object",
+            "properties": {
+                "js": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "uri"
+                        ],
+                        "properties": {
+                            "uri": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "css": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "uri"
+                        ],
+                        "properties": {
+                            "uri": {
+                                "type": "string"
+                            },
+                            "id": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "deviceType": {
+            "type": "object",
+            "description": "Represents device types on which the app is running",
+            "additionalProperties": false,
+            "properties": {
+                "desktop": {
+                    "description": "Represents indicator whether desktop device is supported, default true",
+                    "type": "boolean"
+                },
+                "tablet": {
+                    "description": "Represents indicator whether tablet device is supported, default true",
+                    "type": "boolean"
+                },
+                "phone": {
+                    "description": "Represents indicator whether phone device is supported, default true",
+                    "type": "boolean"
+                }
+            }
+        },
+        "setting": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "odataVersion": {
+                    "description": "Represents version of OData: 2.0 is default",
+                    "type": "string",
+                    "enum": [
+                        "2.0",
+                        "4.0"
+                    ]
+                },
+                "localUri": {
+                    "description": "Represents path to local meta data document or annotation uri",
+                    "type": "string"
+                },
+                "annotations": {
+                    "description": "Represents  array of annotation which references an existing data source of type ODataAnnotation",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "openSource": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "description": "Represents a name of the open source as appears on the web",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "Represents a version of the open source (if part of app, version must be specified, if part of UI5 dist layer, version is empty)",
+                    "type": "string"
+                },
+                "packagedWithMySelf": {
+                    "description": "Indicates, whether it is part of the app or not",
+                    "type": "boolean"
+                }
+            }
+        },
+        "dataSource": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "uri"
+            ],
+            "properties": {
+                "uri": {
+                    "description": "Represents uri of the data source",
+                    "type": "string"
+                },
+                "type": {
+                    "description": "Represents type of the data source. The supported types are OData, ODataAnnotation, INA, XML, JSON",
+                    "type": "string",
+                    "enum": [
+                        "OData",
+                        "ODataAnnotation",
+                        "INA",
+                        "XML",
+                        "JSON"
+                    ],
+                    "default": "OData"
+                },
+                "settings": {
+                    "description": "Represents data source type specific attributes (key, value pairs)",
+                    "$ref": "#/definitions/setting"
+                }
+            }
+        },
+        "i18n_key": {
+            "type": "string",
+            "pattern": "^\\{\\{[^\\W][\\w\\.\\-]*\\}\\}$"
+        },
+        "id_def": {
+            "type": "string",
+            "maxLength": 70
         }
-      }
-    },
-    "dataSource": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "uri"
-      ],
-      "properties": {
-        "uri": {
-          "description": "Represents uri of the data source",
-          "type": "string"
-        },
-        "type": {
-          "description": "Represents type of the data source. The supported types are OData, ODataAnnotation, INA, XML, JSON",
-          "type": "string",
-          "enum": [
-            "OData",
-            "ODataAnnotation",
-            "INA",
-            "XML",
-            "JSON"
-          ],
-          "default": "OData"
-        },
-        "settings": {
-          "description": "Represents data source type specific attributes (key, value pairs)",
-          "$ref": "#/definitions/setting"
-        }
-      }
-    },
-    "i18n_key": {
-      "type": "string",
-      "pattern": "^\\{\\{[^\\W][\\w\\.\\-]*\\}\\}$"
-    },
-    "id_def": {
-      "type": "string",
-      "maxLength": 70
     }
-  }
 }

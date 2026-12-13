@@ -1,7 +1,5 @@
 # Changelog
-All notable changes to this project will be documented in this file.
 
-<a name="Unreleased"></a>
+## v1.4.0
 
-<a name="v1.4.0"></a>
-## [v1.4.0] - 2026-03-10
+- Reconcile descriptor version acceptance and bounded UI5 mappings for this release. Verified minimum UI5 version: 1.38.
