@@ -5,6 +5,15 @@ This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html
 <a name="Unreleased"></a>
 ## [Unreleased]
 
+<a name="v2.14.1"></a>
+## [v2.14.1] - 2026-12-07  (UI5 1.155)
+
+### Added
+- Exported TypeScript types `MappingFile`, `UI5VersionEntry` and `MaxSchemaVersion` for the UI5-to-manifest compatibility mapping in `mapping.json`, including optional legacy entries.
+
+### Fixed
+- Package entry points now reference `dist/index.js` and `dist/index.d.ts` for runtime imports and TypeScript declarations.
+
 <a name="v2.14.0"></a>
 ## [v2.14.0] - 2026-11-12  (UI5 1.155)
 
@@ -294,7 +303,8 @@ This project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html
 <a name="v1.48.1"></a>
 ## v1.48.1 - 2022-11-10
 
-[Unreleased]: https://github.com/UI5/manifest/compare/v2.14.0...HEAD
+[Unreleased]: https://github.com/UI5/manifest/compare/v2.14.1...HEAD
+[v2.14.1]: https://github.com/UI5/manifest/compare/v2.14.0...v2.14.1
 [v2.14.0]: https://github.com/UI5/manifest/compare/v2.13.1...v2.14.0
 [v2.13.1]: https://github.com/UI5/manifest/compare/v2.13.0...v2.13.1
 [v2.13.0]: https://github.com/UI5/manifest/compare/v2.12.0...v2.13.0

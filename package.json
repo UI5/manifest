@@ -1,19 +1,26 @@
 {
-  "name": "@ui5/manifest",
-  "version": "2.14.0",
-  "description": "This project contains the flattend json schema for the ui5 manifest.",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/UI5/manifest.git"
-  },
-  "keywords": [
-    "ui5",
-    "manifest"
-  ],
-  "author": "SAP SE",
-  "license": "Apache-2.0",
-  "bugs": {
-    "url": "https://github.com/UI5/manifest/issues"
-  },
-  "homepage": "https://github.com/UI5/manifest#readme"
+    "name": "@ui5/manifest",
+    "version": "2.14.0",
+    "description": "This project contains a JSON schema for the UI5 manifest",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/UI5/manifest.git"
+    },
+    "keywords": [
+        "ui5",
+        "manifest"
+    ],
+    "author": "SAP SE",
+    "license": "Apache-2.0",
+    "type": "module",
+    "main": "./index.js",
+    "types": "./index.d.ts",
+    "dependencies": {
+        "ajv": "^8.17.1",
+        "ajv-formats": "^3.0.1"
+    },
+    "bugs": {
+        "url": "https://github.com/UI5/manifest/issues"
+    },
+    "homepage": "https://github.com/UI5/manifest#readme"
 }
