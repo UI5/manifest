@@ -189,7 +189,7 @@ export type JSONSchemaForSAPUI5Namespace = {
    */
   dependencies: {
     /**
-     * Represents the minimum version of SAPUI5 that your component requires. It is either a specific version or an array of versions where each major version can only be included once. If array contains more than one version and if version 1 is included it must be at least 1.120.x.
+     * Represents the minimum version of SAP UI5 that your component requires. It is either a specific version or an array of versions where each major version can only be included once. If array contains more than one version and if version 1 is included it must be at least 1.120.x.
      */
     minUI5Version: string | string[];
     /**
@@ -695,6 +695,7 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.48.0"
     | "1.49.0"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
     | "1.52.0"
     | "1.53.0"
@@ -703,16 +704,21 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.56.0"
     | "1.57.0"
     | "1.58.0"
+    | "1.58.1"
     | "1.59.0"
     | "1.60.0"
     | "1.61.0"
+    | "1.61.1"
     | "1.62.0"
     | "1.63.0"
     | "1.64.0"
     | "1.65.0"
     | "1.66.0"
+    | "1.67.0"
     | "1.67.2"
     | "1.68.0"
+    | "1.68.1"
+    | "1.68.2"
     | "1.69.0";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
@@ -1219,7 +1225,7 @@ export interface SignatureDef {
          */
         format?: "plain" | "array";
         /**
-         * [Deprecated] Indicates the administrator should be prompted to supply a value when creating a tile
+         * DEPRECATED - Indicates the administrator should be prompted to supply a value when creating a tile
          */
         prompt?: boolean;
       };
@@ -1331,7 +1337,7 @@ export interface JSONSchemaForSAPUINamespace {
     [k: string]: unknown;
   };
   /**
-   * [Deprecated] Represents array of supported SAP themes such as sap_hcb, sap_bluecrystal
+   * The property is Deprecated. Represents array of supported SAP themes such as sap_hcb, sap_bluecrystal
    */
   supportedThemes?: string[];
   /**
@@ -3096,7 +3102,7 @@ export interface JSONSchemaForSAPInsightsNamespace {
    */
   visible?: boolean;
   /**
-   * [Deprecated] Represents the display order of Insights card
+   * Deprecated: Represents the display order of Insights card
    */
   rank?: number;
   /**
