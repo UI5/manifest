@@ -12,6 +12,13 @@
     ],
     "author": "SAP SE",
     "license": "Apache-2.0",
+    "type": "module",
+    "main": "./index.js",
+    "types": "./index.d.ts",
+    "dependencies": {
+        "ajv": "^8.17.1",
+        "ajv-formats": "^3.0.1"
+    },
     "bugs": {
         "url": "https://github.com/UI5/manifest/issues"
     },
