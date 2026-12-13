@@ -681,10 +681,15 @@ export interface SAPJSONSchemaForWebApplicationManifestFile {
     | "1.46.0"
     | "1.47.0"
     | "1.48.0"
+    | "1.48.1"
     | "1.49.0"
+    | "1.49.1"
+    | "1.49.2"
     | "1.50.0"
+    | "1.50.1"
     | "1.51.0"
-    | "1.52.0";
+    | "1.52.0"
+    | "1.52.1";
   /**
    * Represents the URL that the developer would prefer the user agent load when the user launches the web application
    */
